@@ -2,12 +2,6 @@
   <!-- Circular white background canvas -->
   <circle cx="256" cy="256" r="256" fill="#FFFFFF" />
 
-  <!-- Centered high-impact bold Z typography -->
-  <text x="50%" y="54%" 
-        dominant-baseline="middle" 
-        text-anchor="middle" 
-        font-family="'Arial Black', Impact, system-ui, -apple-system, sans-serif" 
-        font-weight="900" 
-        font-size="380" 
-        fill="#FF2E2E">Z</text>
+  <!-- Folded-ribbon TNWebz Z artwork -->
+  <path d="M 141.6 120 L 379.5 120 L 379.5 174.4 L 227 333.6 L 385 333.6 L 385 392 L 127 392 L 127 335.6 L 277.8 178.1 L 141.6 178.1 Z" fill="#FF2E2E" />
 </svg>

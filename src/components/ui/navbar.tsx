@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Menu, X, Shield, ShieldCheck } from "lucide-react";
 import { useAdmin } from "@/lib/AdminContext";
@@ -100,12 +99,11 @@ export function Navbar() {
                 href="/"
                 className="flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight text-black"
               >
-                <Image
-                  src="/icon.svg"
-                  alt="TNWebz Logo"
+                <img
+                  src="/brand/tnwebz-z.svg"
+                  alt="TNWebz"
                   width={36}
                   height={36}
-                  className="object-contain"
                 />
                 TNWebz
               </a>
