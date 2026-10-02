@@ -32,7 +32,7 @@ export function TimelineContent({
           setIsInView(true);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0, rootMargin: "80px 0px" }
     );
 
     const target = ref.current;
@@ -50,16 +50,16 @@ export function TimelineContent({
   const defaultVariants: Variants = {
     hidden: {
       opacity: 0,
-      y: -20,
-      filter: "blur(10px)",
+      y: -10,
+      filter: "blur(4px)",
     },
     visible: (i: number) => ({
       opacity: 1,
       y: 0,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.15,
-        duration: 0.5,
+        delay: Math.min(i * 0.03, 0.15),
+        duration: 0.25,
         ease: [0.16, 1, 0.3, 1],
       },
     }),

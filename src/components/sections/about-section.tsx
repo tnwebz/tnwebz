@@ -5,7 +5,7 @@ import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { useAdmin } from "@/lib/AdminContext";
 import { db } from "@/lib/firebase";
 import { doc, onSnapshot, setDoc } from "firebase/firestore";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
 import {
   ArrowRight,
   Camera,
@@ -196,34 +196,36 @@ export function AboutSection() {
     }
   };
 
-  const revealVariants = {
+  const revealVariants: Variants = {
     visible: (i: number) => ({
       y: 0,
       opacity: 1,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.15,
-        duration: 0.35,
+        delay: Math.min(i * 0.025, 0.15),
+        duration: 0.25,
+        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
       },
     }),
     hidden: {
-      filter: "blur(10px)",
-      y: -20,
+      filter: "blur(4px)",
+      y: -10,
       opacity: 0,
     },
   };
 
-  const scaleVariants = {
+  const scaleVariants: Variants = {
     visible: (i: number) => ({
       opacity: 1,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.15,
-        duration: 0.35,
+        delay: Math.min(i * 0.025, 0.1),
+        duration: 0.25,
+        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
       },
     }),
     hidden: {
-      filter: "blur(10px)",
+      filter: "blur(4px)",
       opacity: 0,
     },
   };
@@ -419,14 +421,14 @@ export function AboutSection() {
             <h2 className="sm:text-4xl md:text-5xl text-3xl !leading-[110%] font-serif tracking-tight text-zinc-900 mb-8">
               <VerticalCutReveal
                 splitBy="words"
-                staggerDuration={0.05}
+                staggerDuration={0.02}
                 staggerFrom="first"
                 reverse={true}
                 transition={{
                   type: "spring",
-                  stiffness: 250,
-                  damping: 30,
-                  delay: 0.2,
+                  stiffness: 300,
+                  damping: 25,
+                  delay: 0.05,
                 }}
               >
                 Building Digital Experiences That Help Businesses Grow.

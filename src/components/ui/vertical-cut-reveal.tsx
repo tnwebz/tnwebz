@@ -33,7 +33,7 @@ export function VerticalCutReveal({
           setIsInView(true);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0, rootMargin: "80px 0px" }
     );
 
     const target = ref.current;

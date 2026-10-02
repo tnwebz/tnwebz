@@ -14,7 +14,7 @@ import {
   Pencil,
   X,
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { useAdmin } from "@/lib/AdminContext";
 import { db } from "@/lib/firebase";
@@ -248,19 +248,20 @@ export function PricingSection() {
     }
   };
 
-  const revealVariants = {
+  const revealVariants: Variants = {
     visible: (i: number) => ({
       y: 0,
       opacity: 1,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.15,
-        duration: 0.35,
+        delay: Math.min(i * 0.03, 0.15),
+        duration: 0.25,
+        ease: [0.16, 1, 0.3, 1] as [number, number, number, number],
       },
     }),
     hidden: {
-      filter: "blur(10px)",
-      y: -20,
+      filter: "blur(4px)",
+      y: -10,
       opacity: 0,
     },
   };
