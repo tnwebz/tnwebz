@@ -5,8 +5,12 @@ export interface ClientProject {
   websiteName: string;
   websiteUrl: string;
   websiteDescription: string;
-  image: string;
+  image: string; // Front Image (cover card thumbnail)
+  insideImage?: string; // Inside Image (detail page hero preview)
   screenshots: { src: string; alt: string; ratio: number }[];
+  isCustom?: boolean;
+  category?: string;
+  createdAt?: number;
 }
 
 export const clients: ClientProject[] = [
