@@ -9,16 +9,16 @@ import { ReferralSection } from "@/components/sections/referral-section";
 import { Loader } from "@/components/ui/loader";
 
 export const metadata: Metadata = {
-  title: "Website & App Development Company in Chennai | TNWebz",
+  title: "Website, App & Custom Software Development in Chengalpattu & Chennai | TNWebz",
   description:
-    "TNWebz is a website and app development studio in Chennai, Tamil Nadu. We design and develop custom websites, business websites, e-commerce stores, web applications, and mobile apps for businesses across Chennai and surrounding areas.",
+    "TNWebz is a website, mobile app, and custom software development studio serving Chengalpattu district, Tambaram, Maraimalai Nagar, Guduvanchery, and Chennai.",
   alternates: {
     canonical: "https://tnwebz.com",
   },
   openGraph: {
-    title: "Website & App Development Company in Chennai | TNWebz",
+    title: "Website, App & Custom Software Development in Chengalpattu & Chennai | TNWebz",
     description:
-      "TNWebz builds custom websites, mobile apps, and web applications for businesses in Chennai and surrounding areas.",
+      "TNWebz builds custom websites, mobile apps, and custom software for businesses across Chengalpattu district and Chennai.",
     url: "https://tnwebz.com",
     type: "website",
   },
@@ -32,7 +32,7 @@ const organizationSchema = {
   url: "https://tnwebz.com",
   logo: "https://tnwebz.com/icon.svg",
   description:
-    "Website and app development studio in Chennai, Tamil Nadu specializing in custom websites, business websites, e-commerce stores, web applications, and mobile apps.",
+    "Website, mobile app, and custom software development studio serving Chengalpattu district and Chennai, Tamil Nadu.",
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+91-8608113558",
@@ -53,7 +53,7 @@ const websiteSchema = {
   name: "TNWebz",
   url: "https://tnwebz.com",
   description:
-    "Website and app development studio serving businesses in Chennai, Tamil Nadu.",
+    "Website, mobile app, and custom software development studio serving Chengalpattu district and Chennai, Tamil Nadu.",
 };
 
 const professionalServiceSchema = {
@@ -64,21 +64,25 @@ const professionalServiceSchema = {
   telephone: "+91-8608113558",
   email: "tnwebzz@gmail.com",
   description:
-    "Website and app development studio specializing in custom websites, business websites, e-commerce development, web applications, and mobile app development for businesses in Chennai and surrounding areas.",
+    "Website, mobile app, and custom software development studio serving businesses across Chengalpattu district, Maraimalai Nagar, Guduvanchery, Singaperumal Koil, Tambaram, and Chennai.",
   areaServed: [
-    { "@type": "City", name: "Chennai" },
-    { "@type": "City", name: "Tambaram" },
-    { "@type": "City", name: "Guindy" },
-    { "@type": "City", name: "Sriperumbudur" },
-    { "@type": "City", name: "Kanchipuram" },
     { "@type": "City", name: "Chengalpattu" },
-    { "@type": "City", name: "Mahabalipuram" },
-    { "@type": "City", name: "Avadi" },
-    { "@type": "City", name: "Vandalur" },
-    { "@type": "City", name: "Guduvancheri" },
+    { "@type": "City", name: "Singaperumal Koil" },
     { "@type": "City", name: "Maraimalai Nagar" },
+    { "@type": "City", name: "Guduvancheri" },
+    { "@type": "City", name: "Urapakkam" },
+    { "@type": "City", name: "Vandalur" },
+    { "@type": "City", name: "Tambaram" },
+    { "@type": "City", name: "Kelambakkam" },
+    { "@type": "City", name: "Siruseri" },
+    { "@type": "City", name: "Mahabalipuram" },
+    { "@type": "City", name: "Chennai" },
+    { "@type": "City", name: "Guindy" },
     { "@type": "City", name: "Chromepet" },
     { "@type": "City", name: "Pallavaram" },
+    { "@type": "City", name: "Sriperumbudur" },
+    { "@type": "City", name: "Kanchipuram" },
+    { "@type": "City", name: "Avadi" },
   ],
   serviceType: [
     "Website Development",
@@ -86,6 +90,7 @@ const professionalServiceSchema = {
     "E-commerce Website Development",
     "Web Application Development",
     "Mobile App Development",
+    "Custom Software Development",
     "Website Redesign",
     "Website Maintenance",
   ],

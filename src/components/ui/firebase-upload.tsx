@@ -79,9 +79,9 @@ export function FirebaseUpload({ onUploadSuccess, disabled = false, maxFilesPerU
       
       // Pass the urls to parent
       onUploadSuccess(uploadedUrls);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Upload error:", err);
-      setError(err.message || "An error occurred during upload.");
+      setError(err instanceof Error ? err.message : "An error occurred during upload.");
     } finally {
       setIsUploading(false);
     }

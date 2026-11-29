@@ -1,15 +1,18 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Menu, X, Shield, ShieldCheck } from "lucide-react";
 import { useAdmin } from "@/lib/AdminContext";
 
 const NAV_LINKS = [
-  { href: "/#about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "About" },
   { href: "/#pricing", label: "Pricing" },
-  { href: "/#portfolio", label: "Portfolio" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/contact", label: "Contact" },
   { href: "/#refer-and-earn", label: "Refer & Earn" },
 ];
 
@@ -18,7 +21,7 @@ export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const { isAdmin, toggleAdmin } = useAdmin();
-  const [clickCount, setClickCount] = useState(0);
+  const clickCount = useRef(0);
   const clickTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Password modal state
@@ -35,29 +38,26 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => () => {
+    if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+  }, []);
+
   const handleShieldClick = () => {
-    setClickCount((prev) => prev + 1);
-
-    if (clickTimeoutRef.current) {
-      clearTimeout(clickTimeoutRef.current);
+    if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
+    clickCount.current += 1;
+    if (clickCount.current < (isAdmin ? 2 : 3)) {
+      clickTimeoutRef.current = setTimeout(() => { clickCount.current = 0; }, 1000);
+      return;
     }
-
-    clickTimeoutRef.current = setTimeout(() => {
-      setClickCount(0);
-    }, 1000); // reset count after 1s
-  };
-
-  useEffect(() => {
-    if (!isAdmin && clickCount >= 3) {
-      setClickCount(0);
+    clickCount.current = 0;
+    if (isAdmin) {
+      toggleAdmin();
+    } else {
       setShowPasswordModal(true);
       setPasswordError("");
       setPasswordInput("");
-    } else if (isAdmin && clickCount >= 2) {
-      toggleAdmin();
-      setClickCount(0);
     }
-  }, [clickCount, isAdmin, toggleAdmin]);
+  };
 
   const handlePasswordSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,7 +86,7 @@ export function Navbar() {
               {/* Desktop Shield */}
               <button
                 onClick={handleShieldClick}
-                className="hidden md:flex items-center justify-center text-zinc-400 hover:text-zinc-600 transition-colors"
+                className="hidden lg:flex items-center justify-center text-zinc-400 hover:text-zinc-600 transition-colors"
                 aria-label="Toggle Mode"
               >
                 {isAdmin ? (
@@ -95,22 +95,22 @@ export function Navbar() {
                   <Shield className="h-5 w-5" />
                 )}
               </button>
-              <a
+              <Link
                 href="/"
                 className="flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight text-black"
               >
-                <img
+                <Image
                   src="/brand/tnwebz-z.svg"
-                  alt="TNWebz"
+                  alt=""
                   width={36}
                   height={36}
                 />
                 TNWebz
-              </a>
+              </Link>
             </div>
 
             {/* Desktop nav */}
-            <nav className="hidden items-center justify-center gap-10 text-sm text-zinc-600 md:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
+            <nav aria-label="Main" className="hidden items-center justify-center gap-10 text-sm text-zinc-600 lg:flex absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
@@ -124,7 +124,10 @@ export function Navbar() {
 
             {/* Mobile Menu Toggle */}
             <button
-              className="md:hidden p-2 text-black transition-colors"
+              className="lg:hidden p-2 text-black transition-colors"
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? (
@@ -137,7 +140,7 @@ export function Navbar() {
 
           {/* Mobile Dropdown Menu */}
           {isMenuOpen && (
-            <nav className="mt-4 flex flex-col gap-4 text-base font-medium text-zinc-600 md:hidden pb-4">
+            <nav id="mobile-navigation" aria-label="Main" className="mt-4 flex flex-col gap-4 text-base font-medium text-zinc-600 lg:hidden pb-4">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
@@ -170,6 +173,7 @@ export function Navbar() {
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
           <div className="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm relative animate-in fade-in zoom-in-95 duration-200">
             <button
+              aria-label="Close admin access"
               onClick={() => setShowPasswordModal(false)}
               className="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 transition-colors"
             >

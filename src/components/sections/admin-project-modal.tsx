@@ -64,39 +64,41 @@ export function AdminProjectModal({
 
   // Pre-fill fields when modal opens or editing
   useEffect(() => {
-    if (projectToEdit) {
-      setTitle(projectToEdit.websiteName || projectToEdit.title);
-      setSlug(projectToEdit.id);
-      setWebsiteUrl(projectToEdit.websiteUrl || "");
-      setCategory(projectToEdit.category || projectToEdit.title || "Portfolio");
-      setCardDescription(projectToEdit.description || "");
-      setInsideDescription(projectToEdit.websiteDescription || projectToEdit.description || "");
+    queueMicrotask(() => {
+      if (projectToEdit) {
+        setTitle(projectToEdit.websiteName || projectToEdit.title);
+        setSlug(projectToEdit.id);
+        setWebsiteUrl(projectToEdit.websiteUrl || "");
+        setCategory(projectToEdit.category || projectToEdit.title || "Portfolio");
+        setCardDescription(projectToEdit.description || "");
+        setInsideDescription(projectToEdit.websiteDescription || projectToEdit.description || "");
 
-      setFrontImageUrl(projectToEdit.image || "");
-      setFrontImagePreview(projectToEdit.image || "");
-      setFrontImageMode(projectToEdit.image?.startsWith("http") ? "url" : "upload");
+        setFrontImageUrl(projectToEdit.image || "");
+        setFrontImagePreview(projectToEdit.image || "");
+        setFrontImageMode(projectToEdit.image?.startsWith("http") ? "url" : "upload");
 
-      const inside = projectToEdit.insideImage || projectToEdit.image || "";
-      setInsideImageUrl(inside);
-      setInsideImagePreview(inside);
-      setSameAsFront(projectToEdit.insideImage === projectToEdit.image);
-    } else {
-      // Reset defaults
-      setTitle("");
-      setSlug("");
-      setWebsiteUrl("");
-      setCategory("Portfolio");
-      setCardDescription("");
-      setInsideDescription("");
-      setFrontImageUrl("");
-      setFrontImageFile(null);
-      setFrontImagePreview("");
-      setSameAsFront(false);
-      setInsideImageUrl("");
-      setInsideImageFile(null);
-      setInsideImagePreview("");
-    }
-    setErrorMessage(null);
+        const inside = projectToEdit.insideImage || projectToEdit.image || "";
+        setInsideImageUrl(inside);
+        setInsideImagePreview(inside);
+        setSameAsFront(projectToEdit.insideImage === projectToEdit.image);
+      } else {
+        // Reset defaults
+        setTitle("");
+        setSlug("");
+        setWebsiteUrl("");
+        setCategory("Portfolio");
+        setCardDescription("");
+        setInsideDescription("");
+        setFrontImageUrl("");
+        setFrontImageFile(null);
+        setFrontImagePreview("");
+        setSameAsFront(false);
+        setInsideImageUrl("");
+        setInsideImageFile(null);
+        setInsideImagePreview("");
+      }
+      setErrorMessage(null);
+    });
   }, [projectToEdit, isOpen]);
 
   // Auto-slug when title changes (if not editing an existing project with fixed slug)
@@ -110,9 +112,11 @@ export function AdminProjectModal({
   // Sync front image to inside if sameAsFront is checked
   useEffect(() => {
     if (sameAsFront) {
-      setInsideImagePreview(frontImagePreview);
-      setInsideImageUrl(frontImageUrl);
-      setInsideImageFile(frontImageFile);
+      queueMicrotask(() => {
+        setInsideImagePreview(frontImagePreview);
+        setInsideImageUrl(frontImageUrl);
+        setInsideImageFile(frontImageFile);
+      });
     }
   }, [sameAsFront, frontImagePreview, frontImageUrl, frontImageFile]);
 

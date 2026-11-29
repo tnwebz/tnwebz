@@ -368,51 +368,6 @@ export function AboutSection() {
             </svg>
           </TimelineContent>
 
-          {/* Stats */}
-          <div className="flex flex-wrap lg:justify-start justify-between items-center py-3 text-sm">
-            <TimelineContent
-              as="div"
-              animationNum={5}
-              timelineRef={heroRef}
-              customVariants={revealVariants}
-              className="flex gap-4"
-            >
-              <div className="flex items-center gap-2 mb-2 sm:text-base text-xs">
-                <span className="text-zinc-900 font-bold">3+</span>
-                <span className="text-zinc-600">years of experience</span>
-                <span className="text-gray-300">|</span>
-              </div>
-              <div className="flex items-center gap-2 mb-2 sm:text-base text-xs">
-                <span className="text-zinc-900 font-bold">50+</span>
-                <span className="text-zinc-600">projects delivered</span>
-              </div>
-            </TimelineContent>
-            <div className="flex flex-wrap items-center justify-end gap-4 lg:gap-8">
-              <TimelineContent
-                as="div"
-                animationNum={6}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="flex lg:text-3xl sm:text-3xl text-2xl items-center gap-2 mb-2"
-              >
-                <span className="text-zinc-900 font-semibold">100%</span>
-                <span className="text-zinc-600 uppercase">
-                  client satisfaction
-                </span>
-              </TimelineContent>
-              <TimelineContent
-                as="div"
-                animationNum={7}
-                timelineRef={heroRef}
-                customVariants={revealVariants}
-                className="flex items-center gap-2 mb-2 sm:text-base text-xs"
-              >
-                <span className="text-zinc-900 font-bold">24/7</span>
-                <span className="text-zinc-600">support & maintenance</span>
-                <span className="text-gray-300 hidden">|</span>
-              </TimelineContent>
-            </div>
-          </div>
         </div>
 
         {/* Main Content */}
@@ -431,7 +386,7 @@ export function AboutSection() {
                   delay: 0.05,
                 }}
               >
-                Building Digital Experiences That Help Businesses Grow.
+                About TNWebz
               </VerticalCutReveal>
             </h2>
 
@@ -450,7 +405,7 @@ export function AboutSection() {
                 className="sm:text-base text-xs"
               >
                 <p className="leading-relaxed text-justify md:text-left">
-                  TNWebz is a web and app development studio in Chennai, Tamil Nadu, helping businesses turn their ideas into modern digital experiences. We build responsive business websites, e-commerce platforms and custom web solutions designed around each client&apos;s goals.
+                  TNWebz builds websites, mobile apps and custom software for businesses in Chengalpattu district and Chennai. Our portfolio includes photography, fitness and online retail websites.
                 </p>
               </TimelineContent>
               <TimelineContent
@@ -461,7 +416,7 @@ export function AboutSection() {
                 className="sm:text-base text-xs"
               >
                 <p className="leading-relaxed text-justify md:text-left">
-                  From a professional business website to a custom web application or mobile app, we combine thoughtful design with reliable development to create digital products that are fast, responsive and easy to use. We work with businesses across Chennai and nearby areas.
+                  Tell us who will use your product and the task they need to complete. We use that brief to plan the content, screens and integrations your project needs.
                 </p>
               </TimelineContent>
             </TimelineContent>
@@ -485,7 +440,7 @@ export function AboutSection() {
                 customVariants={revealVariants}
                 className="text-zinc-600 text-sm mb-8"
               >
-                Website & App Development Studio in Chennai
+                Development studio serving Chengalpattu and Chennai
               </TimelineContent>
 
               <TimelineContent

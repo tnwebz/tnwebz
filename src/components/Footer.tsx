@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { locations } from '@/lib/location-data';
 import { services } from '@/lib/services-data';
+import { SITE_CONFIG } from '@/lib/seo-config';
 
 export default function Footer() {
   return (
@@ -18,19 +19,19 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-              Premium Web Development & Automation Studio. Built with React, Next.js & Python FastAPI.
+              Website, mobile app and custom software development for Chengalpattu district and Chennai.
             </p>
             <div className="text-zinc-400 text-sm">
-              <p>+91 8608113558</p>
-              <p className="mt-1">tnwebzz@gmail.com</p>
+              <a className="block hover:text-white" href="tel:+918608113558">+91 8608113558</a>
+              <a className="mt-1 inline-block hover:text-white" href={"mailto:" + SITE_CONFIG.email}>{SITE_CONFIG.email}</a>
             </div>
           </div>
 
           {/* Services Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
+            <h2 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
               Services
-            </h4>
+            </h2>
             <ul className="space-y-3 text-zinc-400 text-sm">
               {services.map((svc) => (
                 <li key={svc.slug}>
@@ -47,17 +48,17 @@ export default function Footer() {
 
           {/* Company Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
+            <h2 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
               Company
-            </h4>
+            </h2>
             <ul className="space-y-3 text-zinc-400 text-sm">
               <li>
-                <Link href="/#about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-white transition-colors">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/#portfolio" className="hover:text-white transition-colors">
+                <Link href="/portfolio" className="hover:text-white transition-colors">
                   Portfolio
                 </Link>
               </li>
@@ -67,9 +68,15 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="hover:text-white transition-colors">
                   Contact
                 </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-white transition-colors">Project FAQs</Link>
+              </li>
+              <li>
+                <Link href="/locations" className="hover:text-white transition-colors">All Service Areas</Link>
               </li>
               <li>
                 <Link href="/#refer-and-earn" className="hover:text-red-400 font-medium transition-colors">
@@ -81,9 +88,9 @@ export default function Footer() {
 
           {/* Areas We Serve */}
           <div className="md:col-span-2">
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
+            <h2 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
               Areas We Serve
-            </h4>
+            </h2>
             <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-zinc-400 text-sm">
               {locations.map((loc) => (
                 <li key={loc.slug}>

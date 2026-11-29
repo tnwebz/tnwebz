@@ -1,0 +1,3 @@
+# Release and rollback
+
+Review the local diff against `eb7b308`. Run the production build, lint and SEO audit locally. Confirm consent and verification settings and the hosting target with the owner. Request production approval before shipping. Preserve current hosting release for rollback. After an approved release, check final HTTPS host, redirects, status codes, robots, sitemap, static assets and representative URLs from outside the CDN. Verify ownership, submit the sitemap in Search Console and Bing, inspect rendered pages, and collect lead and performance baselines. Roll back using the hosting provider’s previous release when a release regression is confirmed.

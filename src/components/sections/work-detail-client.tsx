@@ -1,18 +1,18 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   ExternalLink,
   Trash2,
   CheckCircle2,
   Edit2,
-  Globe,
   Loader2,
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { type ClientProject } from "@/lib/data";
 import { useAdmin } from "@/lib/AdminContext";
@@ -50,45 +50,30 @@ function AnimatedImage({
   onDragEnd?: (e: React.DragEvent) => void;
   onDragOver?: (e: React.DragEvent) => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "0px 0px -100px 0px" });
-  const [isLoading, setIsLoading] = useState(true);
   const [imgSrc, setImgSrc] = useState(src);
 
   return (
     <div
-      ref={ref}
       className="relative w-full rounded-xl overflow-hidden bg-zinc-50 border border-zinc-200/50 shadow-[0_20px_40px_rgba(0,0,0,0.02),0_1px_3px_rgba(0,0,0,0.01)] group cursor-pointer"
       style={{ aspectRatio: ratio }}
-      onClick={onClick}
       draggable={draggable}
       onDragStart={onDragStart}
       onDragEnter={onDragEnter}
       onDragEnd={onDragEnd}
       onDragOver={onDragOver}
     >
-      <div
-        className="absolute inset-0 bg-zinc-100 animate-pulse"
-        style={{ opacity: isLoading ? 1 : 0, transition: "opacity 0.5s ease" }}
-      />
-      <img
-        alt={alt}
-        src={imgSrc}
-        className={`size-full object-cover transition-all duration-1000 ease-[0.16,1,0.3,1] ${
-          isInView && !isLoading ? "opacity-100 scale-100" : "opacity-0 scale-[1.02]"
-        }`}
-        onLoad={() => setIsLoading(false)}
-        loading="lazy"
-        onContextMenu={(e) => e.preventDefault()}
-        draggable="false"
-        onError={() =>
-          setImgSrc(
-            `https://placehold.co/800x450/ebeaff/2019fe?text=${encodeURIComponent(
-              alt
-            )}`
-          )
-        }
-      />
+      <button type="button" className="absolute inset-0 size-full" onClick={onClick} aria-label={"Enlarge " + alt}>
+        <Image
+          src={imgSrc}
+          alt={alt}
+          fill
+          sizes="(min-width: 1024px) 390px, (min-width: 640px) 45vw, 90vw"
+          unoptimized={!imgSrc.startsWith("/") || imgSrc.startsWith("//")}
+          draggable={false}
+          className="object-contain"
+          onError={() => setImgSrc("/brand/tnwebz-z.svg")}
+        />
+      </button>
       {isAdmin && onDelete && (
         <button
           onClick={(e) => {
@@ -118,9 +103,10 @@ export function WorkDetailClient({
   const [client, setClient] = useState<ClientProject | null>(initialClient || null);
   const [isLoadingProject, setIsLoadingProject] = useState(!initialClient && !!projectId);
 
-  const [images, setImages] = useState<{ src: string; alt: string; ratio: number }[]>([]);
+  const [galleryOverride, setImages] = useState<ClientProject["screenshots"] | null>(null);
+  const images = galleryOverride ?? client?.screenshots ?? [];
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [toastMsg, setToastMsg] = useState<{ message: string; id: number } | null>(null);
+  const [toastMsg, setToastMsg] = useState<{ message: string } | null>(null);
   const [imageToDelete, setImageToDelete] = useState<number | null>(null);
 
   // Edit Modal state
@@ -128,19 +114,16 @@ export function WorkDetailClient({
 
   // If initialClient wasn't provided, fetch by projectId (client-side dynamic lookup fallback)
   useEffect(() => {
-    if (!client && projectId) {
-      setIsLoadingProject(true);
-      fetchProjectById(projectId)
-        .then((fetched) => {
-          if (fetched) {
-            setClient(fetched);
-          }
-        })
-        .finally(() => {
-          setIsLoadingProject(false);
-        });
-    }
-  }, [client, projectId]);
+    if (initialClient || !projectId) return;
+    let active = true;
+    fetchProjectById(projectId).then(fetched => {
+      if (active) {
+        setClient(fetched);
+        setIsLoadingProject(false);
+      }
+    });
+    return () => { active = false; };
+  }, [initialClient, projectId]);
 
   // Load images from Firestore
   useEffect(() => {
@@ -154,15 +137,15 @@ export function WorkDetailClient({
           if (data.images && Array.isArray(data.images)) {
             setImages(data.images);
           } else {
-            setImages([]);
+            setImages(null);
           }
         } else {
-          setImages([]);
+          setImages(null);
         }
       },
       (error) => {
         console.error("Error fetching gallery:", error);
-        setImages([]);
+        setImages(null);
       }
     );
 
@@ -190,7 +173,7 @@ export function WorkDetailClient({
       console.error("Error saving images to Firestore:", error);
       setToastMsg({
         message: "Failed to save images. Check console.",
-        id: Date.now(),
+
       });
     }
   };
@@ -207,7 +190,7 @@ export function WorkDetailClient({
     saveImages(updated);
     setToastMsg({
       message: `${urls.length} image(s) uploaded successfully!`,
-      id: Date.now(),
+
     });
   };
 
@@ -301,7 +284,7 @@ export function WorkDetailClient({
       <div className="container mx-auto px-4 pt-28 pb-8 md:pt-36 md:pb-16 max-w-7xl">
         {/* Navigation & Breadcrumb */}
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-12 md:mb-20 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
@@ -319,7 +302,7 @@ export function WorkDetailClient({
                 </li>
                 <li>
                   <Link
-                    href="/#portfolio"
+                    href="/portfolio"
                     className="hover:text-zinc-900 transition-colors"
                   >
                     Portfolio
@@ -371,7 +354,7 @@ export function WorkDetailClient({
 
         {/* Hero Section */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start mb-24"
@@ -387,13 +370,14 @@ export function WorkDetailClient({
               {client.websiteDescription || client.description}
             </p>
             <div className="flex flex-wrap items-center gap-3">
+              <Link href="/contact" className="rounded-full border border-zinc-300 px-6 py-3 text-sm font-medium hover:bg-white">Discuss a similar project</Link>
               <a
                 href={client.websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-zinc-950 text-white text-sm font-medium hover:bg-zinc-800 hover:shadow-xl hover:shadow-zinc-950/10 transition-all active:scale-[0.98]"
               >
-                Visit Live Website
+                Visit project website
                 <ExternalLink className="w-4 h-4" />
               </a>
 
@@ -411,17 +395,20 @@ export function WorkDetailClient({
 
           <div className="lg:col-span-7">
             <div className="w-full aspect-[4/3] md:aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-100 shadow-[0_20px_40px_rgba(0,0,0,0.04),0_1px_3px_rgba(0,0,0,0.02)] border border-zinc-200/60 relative">
-              <img
+              <Image
+                fill
+                loading="eager"
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                unoptimized={!heroDisplayImage.startsWith("/") || heroDisplayImage.startsWith("//")}
                 src={heroDisplayImage}
-                alt={client.websiteName || client.title}
+                alt={(client.websiteName || client.title) + " website preview"}
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  if (client.image && heroDisplayImage !== client.image) {
+                  e.currentTarget.removeAttribute("srcset");
+                  if (client.image && !e.currentTarget.src.endsWith(encodeURI(client.image)) && heroDisplayImage !== client.image) {
                     e.currentTarget.src = client.image;
                   } else {
-                    e.currentTarget.src = `https://placehold.co/1200x800/ebeaff/2019fe?text=${encodeURIComponent(
-                      client.websiteName || client.title
-                    )}`;
+                    e.currentTarget.src = "/brand/tnwebz-z.svg";
                   }
                   e.currentTarget.onerror = null;
                 }}
@@ -433,7 +420,7 @@ export function WorkDetailClient({
 
         {/* Masonry Gallery */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
         >
@@ -473,7 +460,7 @@ export function WorkDetailClient({
 
         {/* Related Services & Local Regions */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
           className="mt-20 pt-16 border-t border-zinc-200/60"
@@ -512,7 +499,7 @@ export function WorkDetailClient({
                 Areas We Serve
               </h3>
               <p className="text-zinc-600 text-sm mb-6 leading-relaxed">
-                We design and build websites for local businesses across Chennai, Tambaram, Guindy, and surrounding areas.
+                We design and build websites for businesses across Chengalpattu district and Chennai.
               </p>
               <div className="flex flex-wrap gap-2">
                 <Link
@@ -528,10 +515,10 @@ export function WorkDetailClient({
                   Tambaram
                 </Link>
                 <Link
-                  href="/locations/guindy"
+                  href="/locations/chengalpattu"
                   className="px-4 py-2 bg-white border border-zinc-200 text-zinc-600 rounded-full text-xs hover:border-zinc-400 hover:text-zinc-900 transition-all font-medium"
                 >
-                  Guindy
+                  Chengalpattu
                 </Link>
                 <Link
                   href="/locations"
@@ -554,6 +541,7 @@ export function WorkDetailClient({
           <button
             className="absolute top-4 right-4 md:top-8 md:right-8 text-white/50 hover:text-white transition-colors p-2"
             onClick={() => setSelectedImage(null)}
+            aria-label="Close image preview"
           >
             <svg
               width="24"
@@ -584,7 +572,7 @@ export function WorkDetailClient({
       <AnimatePresence>
         {toastMsg && (
           <motion.div
-            key={toastMsg.id}
+            key="gallery-toast"
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
@@ -643,7 +631,7 @@ export function WorkDetailClient({
           setClient(updated);
           setToastMsg({
             message: "Project updated successfully!",
-            id: Date.now(),
+
           });
         }}
       />

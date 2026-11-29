@@ -25,9 +25,9 @@ export const services: ServiceData[] = [
     slug: "website-development",
     name: "Website Development",
     shortName: "Website Dev",
-    title: "Website Development Services in Chennai",
+    title: "Website Development in Chengalpattu and Chennai",
     metaDescription:
-      "Professional website development services by TNWebz in Chennai. We build custom, responsive, SEO-friendly websites tailored to your business needs. Get a modern website that converts visitors into customers.",
+      "Explore website development for businesses in Chengalpattu district and Chennai. Plan the pages, content and enquiry options for your new website with TNWebz.",
     h1: "Professional Website Development Services",
     heroDescription:
       "We design and develop custom websites that are fast, responsive, and built to help your business grow online. Every website we create is tailored to your specific goals, whether you need a portfolio site, a corporate website, or a multi-page web presence.",
@@ -392,9 +392,9 @@ export const services: ServiceData[] = [
     slug: "mobile-app-development",
     name: "Mobile App Development",
     shortName: "Mobile Apps",
-    title: "Mobile App Development Company in Chennai",
+    title: "Mobile App Development in Chengalpattu and Chennai",
     metaDescription:
-      "Mobile app development services by TNWebz in Chennai. We build Android and iOS mobile applications for businesses that need to reach customers on their phones.",
+      "Plan an Android or iOS application with TNWebz. Explore features, integrations and mobile app development for businesses in Chengalpattu district and Chennai.",
     h1: "Mobile App Development for Your Business",
     heroDescription:
       "Reach your customers where they spend most of their time — on their phones. We develop mobile applications that provide a smooth, native-feeling experience on Android and iOS devices.",
@@ -491,7 +491,7 @@ export const services: ServiceData[] = [
       "Mobile-responsive layout for all devices",
       "Better content organization and user navigation",
       "SEO improvements to help you rank better in search results",
-      "Smooth transition with no loss of existing content or SEO value",
+      "Content and URL mapping for the move to the new site",
     ],
     targetCustomers: [
       "Businesses with websites that look outdated or unprofessional",
@@ -532,7 +532,7 @@ export const services: ServiceData[] = [
       {
         question: "Will I lose my Google ranking if I redesign?",
         answer:
-          "Not if done correctly. We set up proper redirects from old URLs to new ones and maintain your SEO structure. In most cases, a well-executed redesign improves your search rankings.",
+          "Rankings can change after a redesign. We review existing URLs, plan redirects for moved pages and check that important content and links are available after launch.",
       },
       {
         question: "How long does a website redesign take?",
@@ -555,6 +555,44 @@ export const services: ServiceData[] = [
       "website refresh",
       "rebuild website",
     ],
+  },
+  {
+    slug: "custom-software-development",
+    name: "Custom Software Development",
+    shortName: "Custom Software",
+    title: "Custom Software Development in Chengalpattu and Chennai",
+    metaDescription:
+      "Discuss custom software for approvals, order tracking and reporting with TNWebz. Explore how to scope a first release for your team in Chengalpattu or Chennai.",
+    h1: "Custom Software Development for Business Workflows",
+    heroDescription:
+      "TNWebz helps businesses in Chengalpattu district and Chennai turn manual work into software. Start with one task your team repeats, the people involved and the result they need.",
+    overview:
+      "Consider a team that takes orders by phone, enters them in a spreadsheet and sends status updates by hand. A shared order record could show who owns each step and which orders need attention. The right first release depends on which handoff costs your team the most time.",
+    benefits: [
+      "A workflow map showing the people, inputs and decisions involved",
+      "A feature list for the first release and a separate list for later work",
+      "Access rules for the staff who enter, approve or view records",
+      "A test scenario your team can repeat before accepting the release",
+    ],
+    targetCustomers: [
+      "Teams re-entering the same information across spreadsheets or tools",
+      "Businesses that need to track a request from submission to approval",
+      "Managers combining records from multiple teams to prepare reports",
+    ],
+    technologies: ["TypeScript", "React", "Python FastAPI"],
+    process: [
+      { step: "Walk through a real task", description: "Use a sample with private details removed to show what starts the task, who handles it and what counts as finished." },
+      { step: "Define the first release", description: "Select the essential steps, reports and integrations. Agree what the team will check before the software goes live." },
+      { step: "Review it with the people doing the work", description: "Try the normal path and an exception, such as a returned order or rejected approval. Use the findings to refine the workflow." },
+    ],
+    faqs: [
+      { question: "Should we use existing software or build a custom tool?", answer: "Try your most important workflow in an existing product first. Custom development is worth discussing when essential rules, handoffs or integrations still require substantial manual work." },
+      { question: "What determines the cost and timeline?", answer: "The number of user roles, exceptions, integrations and records to migrate all affect the estimate. Share one sample workflow and the features you need at launch so TNWebz can scope the work." },
+      { question: "Can we keep using our current systems?", answer: "Often an integration or file import can connect the new workflow to an existing system. Share which tools you use and what import, export or API access they support." },
+    ],
+    relatedServices: ["web-application-development", "mobile-app-development"],
+    primaryKeywords: ["custom software development", "business workflow software"],
+    secondaryKeywords: ["custom software Chengalpattu", "custom software Chennai"],
   },
   {
     slug: "website-maintenance",

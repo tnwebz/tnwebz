@@ -2,6 +2,12 @@
 // SEO utility functions for TNWebz
 
 import { SITE_CONFIG } from "./seo-config";
+import type { Metadata } from "next";
+
+export function pageMetadata(title: string, description: string, path: string): Metadata {
+  const url = `${SITE_CONFIG.url}${path}`;
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, siteName: SITE_CONFIG.name, locale: SITE_CONFIG.locale, type: "website" }, twitter: { card: "summary_large_image", title, description } };
+}
 
 /**
  * Generate BreadcrumbList JSON-LD structured data
@@ -100,6 +106,7 @@ export function generateLocalServiceSchema(location: {
       "E-commerce Website Development",
       "Web Application Development",
       "Mobile App Development",
+      "Custom Software Development",
       "Website Redesign",
       "Website Maintenance",
     ],

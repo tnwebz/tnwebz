@@ -87,7 +87,7 @@ export default async function LocationPage({
     },
   ]);
 
-  const schemas: any[] = [localServiceSchema, breadcrumbSchema];
+  const schemas: Record<string, unknown>[] = [localServiceSchema, breadcrumbSchema];
 
   if (faqSchema) {
     schemas.push(faqSchema);
