@@ -1,0 +1,48 @@
+name: SEO audit
+
+on:
+  pull_request:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-audit-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        if: github.event_name != 'schedule'
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Build candidate site
+        if: github.event_name != 'schedule'
+        run: |
+          npm ci
+          npm run build
+      - name: Audit production build
+        if: github.event_name != 'schedule'
+        shell: bash
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3081 >"$RUNNER_TEMP/tnwebz-next.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          curl --fail --retry 15 --retry-connrefused --retry-delay 1 -sS -o /dev/null http://127.0.0.1:3081/robots.txt
+          python scripts/seo_audit.py http://127.0.0.1:3081 --build-manifest .next/prerender-manifest.json | tee "$GITHUB_STEP_SUMMARY"
+      - name: Audit public site
+        if: github.event_name == 'schedule'
+        shell: bash
+        run: python scripts/seo_audit.py https://tnwebz.com | tee "$GITHUB_STEP_SUMMARY"

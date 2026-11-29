@@ -414,21 +414,21 @@ export const locations: LocationData[] = [
   {
     slug: "chengalpattu",
     cityName: "Chengalpattu",
-    title: "Website Developer in Chengalpattu",
+    title: "Website, App and Software Development in Chengalpattu",
     metaDescription:
-      "Website development in Chengalpattu by TNWebz. We build modern websites for businesses, educational institutions, and healthcare providers in Chengalpattu district.",
-    h1: "Website Development for Businesses in Chengalpattu",
+      "Explore websites, mobile apps and custom software for businesses in Chengalpattu district. Discuss your service area, customer enquiries and internal workflows with TNWebz.",
+    h1: "Website, App and Software Development in Chengalpattu District",
     introduction:
-      "Chengalpattu is a growing district headquarters with expanding commercial, educational, and healthcare sectors. TNWebz helps businesses and institutions in Chengalpattu build professional websites that improve their visibility and reach.",
+      "TNWebz works with businesses across Chengalpattu district on websites, mobile apps and custom software. A clinic may need a page with appointment details, a shop may need a catalogue and a supplier may need a way to track quotation requests.",
     servicesIntro:
-      "From government offices and educational institutions to healthcare providers and retail businesses — organizations in Chengalpattu district benefit from a modern online presence that communicates their services clearly.",
+      "Choose a service by the task you want to improve. A public website helps customers find your business and contact you. A mobile app can support returning users, while a software tool can help staff manage orders or approvals.",
     businessTypes: [
       { type: "Healthcare & Hospitals", description: "Professional websites for the growing number of hospitals and clinics in Chengalpattu." },
       { type: "Educational Institutions", description: "Websites for schools, colleges, and coaching centers in the district." },
       { type: "Local Businesses & Retail", description: "Business websites for shops and service providers in the Chengalpattu market area." },
     ],
     whyWebsite:
-      "As Chengalpattu district grows in importance as an administrative and commercial center, businesses here need a professional online presence. A website helps you reach customers, patients, or students who are increasingly searching online for local services.",
+      "For a service business covering more than one town, a useful brief includes the places you serve, the enquiries you can accept and who should receive each enquiry. Tell us whether your customers call, visit in person or place orders online so we can design the contact path around them.",
     nearbyAreas: [
       { name: "Maraimalai Nagar", slug: "maraimalai-nagar" },
       { name: "Mahabalipuram", slug: "mahabalipuram" },
@@ -436,7 +436,7 @@ export const locations: LocationData[] = [
       { name: "Chennai", slug: "chennai" },
     ],
     faqs: [
-      { question: "Do you serve businesses in Chengalpattu district?", answer: "Yes. We work with businesses and institutions across Chengalpattu district." },
+      { question: "How do I request a development estimate in Chengalpattu?", answer: "Send TNWebz your locality, the task a customer or staff member needs to complete, and any existing site or system. Mention your intended launch date so we can discuss scope and timing." },
       { question: "Can you build a website for a hospital?", answer: "Yes. We create professional healthcare websites with department listings, doctor profiles, and patient information." },
     ],
   },
@@ -524,6 +524,118 @@ export const locations: LocationData[] = [
     faqs: [
       { question: "Do you work with eco-tourism businesses?", answer: "Yes. We build informative websites for nature-related, eco-tourism, and environmental organizations." },
       { question: "Can you build a website for an educational institution?", answer: "Yes. We create professional institutional websites with program details, faculty information, and admissions pages." },
+    ],
+  },
+  {
+    slug: "singaperumal-koil",
+    cityName: "Singaperumal Koil",
+    title: "Website, App & Software Development in Singaperumal Koil & Mahindra World City",
+    metaDescription:
+      "Custom websites, mobile apps, and B2B software development for businesses in Singaperumal Koil and Mahindra World City, Chengalpattu district by TNWebz.",
+    h1: "Website, App & Software Development in Singaperumal Koil",
+    introduction:
+      "Singaperumal Koil sits right next to Mahindra World City and along the GST Road industrial corridor in Chengalpattu district. Manufacturing suppliers, logistics operators, engineering firms, and local service businesses here need reliable digital systems that support B2B enquiries and day-to-day operations.",
+    servicesIntro:
+      "TNWebz partners with companies around Singaperumal Koil, Paranur, and Mahindra World City to build fast corporate websites, supplier portals, mobile apps, and custom workflow software.",
+    businessTypes: [
+      { type: "Industrial & SEZ Suppliers", description: "B2B product catalogs, capability profiles, and RFQ enquiry workflows for vendors serving Mahindra World City." },
+      { type: "Logistics & Fleet Operations", description: "Custom dispatch trackers, job-card portals, and mobile-friendly reporting tools for transport teams." },
+      { type: "Local Retail & Hospitality", description: "Search-ready business websites and booking pages for clinics, restaurants, and service providers along GST Road." },
+    ],
+    whyWebsite:
+      "Procurement teams and local customers searching around Singaperumal Koil and Mahindra World City verify vendors online before calling. A clear, structured website paired with custom operational tools helps you capture both local leads and enterprise enquiries.",
+    nearbyAreas: [
+      { name: "Chengalpattu", slug: "chengalpattu" },
+      { name: "Maraimalai Nagar", slug: "maraimalai-nagar" },
+      { name: "Guduvancheri", slug: "guduvancheri" },
+    ],
+    faqs: [
+      { question: "Do you build B2B websites and supplier portals near Mahindra World City?", answer: "Yes. We build B2B capability websites, RFQ enquiry forms, and custom internal portals for suppliers and service firms operating near Singaperumal Koil and Mahindra World City." },
+      { question: "Can TNWebz develop custom software for inventory or dispatch tracking?", answer: "Yes. We design custom web-based software for inventory, order handoffs, and team reporting tailored to your business rules." },
+    ],
+  },
+  {
+    slug: "kelambakkam",
+    cityName: "Kelambakkam",
+    title: "Website, App & Software Development in Kelambakkam & Thiruporur",
+    metaDescription:
+      "Website design, mobile app development, and custom software for businesses in Kelambakkam, Thiruporur, and Padur in Chengalpattu district by TNWebz.",
+    h1: "Website & App Development in Kelambakkam and Thiruporur",
+    introduction:
+      "Kelambakkam connects Old Mahabalipuram Road (OMR) with Vandalur and Thiruporur, making it a fast-growing residential, healthcare, and educational hub in Chengalpattu district. Local clinics, schools, real estate developers, and retail brands need modern websites that convert nearby searches into enquiries.",
+    servicesIntro:
+      "TNWebz builds responsive websites, appointment booking portals, e-commerce stores, and mobile apps tailored for businesses in Kelambakkam, Padur, and Thiruporur.",
+    businessTypes: [
+      { type: "Healthcare & Clinics", description: "Patient-friendly clinic websites with doctor profiles, treatment pages, and online appointment requests." },
+      { type: "Education & Training Centers", description: "Clear course directories, admission enquiry forms, and parent communication portals." },
+      { type: "Real Estate & Home Services", description: "Project showcase sites with floor plans, location maps, and instant WhatsApp or callback handoffs." },
+    ],
+    whyWebsite:
+      "Families and professionals moving into Kelambakkam and Thiruporur rely heavily on Google Search and Maps to find trusted local services. A fast, mobile-first website gives your business clear visibility ahead of generic directory listings.",
+    nearbyAreas: [
+      { name: "Siruseri", slug: "siruseri" },
+      { name: "Vandalur", slug: "vandalur" },
+      { name: "Mahabalipuram", slug: "mahabalipuram" },
+    ],
+    faqs: [
+      { question: "Do you build appointment and enquiry websites for clinics in Kelambakkam?", answer: "Yes. We design fast mobile-friendly websites for clinics and diagnostic centers in Kelambakkam and Thiruporur with clear service pages and booking enquiry flows." },
+      { question: "Can you include Tamil and English content on our business website?", answer: "Yes. We can structure websites for English, Tamil, or bilingual audiences depending on your customers." },
+    ],
+  },
+  {
+    slug: "urapakkam",
+    cityName: "Urapakkam",
+    title: "Website & App Development in Urapakkam & Kattankulathur",
+    metaDescription:
+      "Website development, e-commerce, and mobile app solutions for businesses in Urapakkam, Potheri, and Kattankulathur in Chengalpattu district by TNWebz.",
+    h1: "Website & App Development in Urapakkam and Kattankulathur",
+    introduction:
+      "Situated between Vandalur and Guduvanchery along GST Road, Urapakkam — together with Potheri and Kattankulathur — serves a dense mix of residential communities, university students, healthcare providers, and growing retail businesses.",
+    servicesIntro:
+      "TNWebz helps businesses in Urapakkam, Potheri, and Kattankulathur launch fast websites, online ordering or booking flows, and custom web applications that turn local traffic into enquiries.",
+    businessTypes: [
+      { type: "Education & Student Services", description: "Websites and booking apps for coaching institutes, hostels, and campus-adjacent businesses near Kattankulathur and Potheri." },
+      { type: "Retail & Local Commerce", description: "Product catalogs and e-commerce storefronts with UPI-ready payment integrations and local delivery support." },
+      { type: "Fitness, Wellness & Studios", description: "Membership showcase sites and lead-capture landing pages for gyms, salons, and photography studios." },
+    ],
+    whyWebsite:
+      "With high mobile search volume along the Urapakkam–Guduvanchery belt, businesses that present clear pricing context, services, and instant contact options earn significantly more qualified enquiries.",
+    nearbyAreas: [
+      { name: "Guduvancheri", slug: "guduvancheri" },
+      { name: "Vandalur", slug: "vandalur" },
+      { name: "Tambaram", slug: "tambaram" },
+    ],
+    faqs: [
+      { question: "Can TNWebz build an e-commerce or ordering website for a shop in Urapakkam?", answer: "Yes. We build custom e-commerce and product-catalog websites with mobile-first checkout and WhatsApp order handoffs for businesses in Urapakkam and nearby areas." },
+      { question: "How do I start a website or app project with TNWebz?", answer: "Share your goals, target audience, and key features via our contact page or WhatsApp, and we will prepare a clear scope and timeline." },
+    ],
+  },
+  {
+    slug: "siruseri",
+    cityName: "Siruseri",
+    title: "Website, App & Software Development in Siruseri & Navalur",
+    metaDescription:
+      "Custom web applications, SaaS interfaces, mobile apps, and corporate websites for companies in Siruseri SIPCOT IT Park, Navalur, and OMR by TNWebz.",
+    h1: "Website, App & Software Development in Siruseri and Navalur",
+    introduction:
+      "Siruseri — home to SIPCOT IT Park in Chengalpattu district — and neighboring Navalur form one of South Chennai's busiest technology and commercial corridors along OMR. Startups, B2B service firms, and growing enterprises here expect clean engineering, strong Core Web Vitals, and reliable software architecture.",
+    servicesIntro:
+      "TNWebz works with startups, SaaS teams, and service businesses in Siruseri, Navalur, and OMR to build Next.js marketing websites, React web applications, mobile apps, and custom internal software.",
+    businessTypes: [
+      { type: "Startups & SaaS Teams", description: "High-converting marketing sites, product landing pages, and custom React/Next.js web applications." },
+      { type: "B2B & Consulting Firms", description: "Credible corporate websites with clear service architecture, case studies, and lead-qualification forms." },
+      { type: "OMR Consumer Brands", description: "Fast e-commerce storefronts and mobile apps built for high-intent OMR and Chennai customers." },
+    ],
+    whyWebsite:
+      "Along the Siruseri–Navalur OMR corridor, buyers evaluate technical credibility within seconds. Clean UI, fast server-rendered pages, and structured technical SEO help your brand stand out in both Google Search and AI-assisted research.",
+    nearbyAreas: [
+      { name: "Kelambakkam", slug: "kelambakkam" },
+      { name: "Chennai", slug: "chennai" },
+      { name: "Tambaram", slug: "tambaram" },
+    ],
+    faqs: [
+      { question: "Does TNWebz build React and Next.js web applications for companies in Siruseri?", answer: "Yes. We specialize in Next.js, React, TypeScript, and modern cloud-backed web applications for startups and businesses along Siruseri and OMR." },
+      { question: "Can you help improve SEO and speed for an existing OMR business website?", answer: "Yes. Through our website redesign and maintenance services, we audit and rebuild slow or hard-to-index sites for better performance and search visibility." },
     ],
   },
 ];

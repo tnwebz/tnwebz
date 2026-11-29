@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { useInView } from "framer-motion";
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,8 +10,6 @@ import {
   Edit2,
   CheckCircle2,
   Sparkles,
-  Layers,
-  ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -42,7 +40,6 @@ export function WorksSection() {
 
   // Projects list: merged static defaults + custom admin projects
   const [customProjects, setCustomProjects] = useState<ClientProject[]>([]);
-  const [allProjects, setAllProjects] = useState<ClientProject[]>(defaultClients);
 
   // Modal & Toast states
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -58,14 +55,8 @@ export function WorksSection() {
     return () => unsubscribe();
   }, []);
 
-  // Merge custom projects with static defaults
-  useEffect(() => {
-    // Map to avoid duplicates by ID
-    const customIds = new Set(customProjects.map((p) => p.id));
-    const filteredDefaults = defaultClients.filter((p) => !customIds.has(p.id));
-    // Place custom projects first or merged
-    setAllProjects([...customProjects, ...filteredDefaults]);
-  }, [customProjects]);
+  const customIds = new Set(customProjects.map(project => project.id));
+  const allProjects = [...customProjects, ...defaultClients.filter(project => !customIds.has(project.id))];
 
   // Toast auto-dismiss
   useEffect(() => {
@@ -161,11 +152,10 @@ export function WorksSection() {
               )}
             </div>
             <h2 className="text-3xl font-medium md:text-4xl lg:text-5xl text-zinc-900">
-              Our Clients Experience
+              Website project portfolio
             </h2>
             <p className="max-w-lg text-zinc-600">
-              Discover how we help businesses build exceptional digital
-              experiences. Each project tells a unique success story.
+              Explore photography, fitness and online retail websites in the <Link href="/portfolio" className="underline underline-offset-4">TNWebz project portfolio</Link>.
             </p>
           </div>
 
@@ -257,11 +247,15 @@ export function WorksSection() {
                     className="block rounded-xl h-full cursor-pointer"
                   >
                     <div className="relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl md:aspect-[5/4] lg:aspect-[16/9] shadow-sm">
-                      <img
+                      <Image
+                        fill
+                        sizes="(max-width: 768px) 300px, 360px"
+                        unoptimized={!client.image.startsWith("/") || client.image.startsWith("//")}
                         src={client.image}
-                        alt={client.title}
+                        alt={client.websiteName + " website preview"}
                         className="absolute h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
                         onError={(e) => {
+                          e.currentTarget.removeAttribute("srcset");
                           e.currentTarget.src = `https://placehold.co/800x600/ebeaff/2019fe?text=${encodeURIComponent(
                             client.websiteName || client.title
                           )}`;
@@ -278,7 +272,7 @@ export function WorksSection() {
                           {client.description}
                         </div>
                         <span className="flex items-center text-sm font-medium text-white group-hover:text-zinc-200 transition-colors">
-                          View Works{" "}
+                          View project{" "}
                           <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
                         </span>
                       </div>

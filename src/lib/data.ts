@@ -18,19 +18,14 @@ export const clients: ClientProject[] = [
     id: "photo-studio",
     title: "Sathya Photography Studio",
     description:
-      "A premium showcase for professional photography. Increased booking inquiries by 120% through a stunning visual portfolio.",
+      "A photography portfolio that brings studio galleries and booking information together.",
     websiteName: "Sathya Photography Studio",
     websiteUrl: "https://photography-phi-three.vercel.app",
     websiteDescription:
       "High-end photography portfolio with dynamic galleries, smooth cinematic transitions, and an integrated booking system.",
     image: "/c1.png",
     screenshots: [
-      { src: "/m (1).png", alt: "Studio homepage gallery", ratio: 16 / 9 },
-      { src: "/m (2).png", alt: "Portfolio showcase", ratio: 16 / 9 },
-      { src: "/m (3).png", alt: "Service details", ratio: 16 / 9 },
-      { src: "/m (4).png", alt: "Client testimonials", ratio: 16 / 9 },
-      { src: "/m (5).png", alt: "Booking calendar", ratio: 16 / 9 },
-      { src: "/m (6).png", alt: "Contact and location", ratio: 16 / 9 },
+      { src: "/c1.png", alt: "Sathya Photography Studio website preview", ratio: 16 / 9 },
     ],
   },
   {
@@ -44,32 +39,24 @@ export const clients: ClientProject[] = [
       "Professional photography and cinematography studio capturing timeless moments, wedding stories, and creative editorial portraits.",
     image: "/c (1).png",
     screenshots: [
-      { src: "/c (1).png", alt: "GPRS Photography homepage hero", ratio: 16 / 9 },
-      { src: "/c (2).png", alt: "GPRS Wedding portfolio gallery", ratio: 16 / 9 },
-      { src: "/c (3).png", alt: "GPRS Photography services", ratio: 16 / 9 },
-      { src: "/c (4).png", alt: "GPRS Studio cinematic showcase", ratio: 16 / 9 },
-      { src: "/c (5).png", alt: "GPRS Photography story", ratio: 16 / 9 },
-      { src: "/c (6).png", alt: "GPRS Contact and booking", ratio: 16 / 9 },
+      { src: "/c (1).png", alt: "GPRS photography website with a couple’s outdoor portrait", ratio: 1 },
     ],
   },
   {
     id: "dino-gym",
     title: "Dino Gym — Fitness Website",
     description:
-      "A bold, high-energy fitness website that drove membership sign-ups by 80% with an immersive visual experience.",
+      "A fitness website that connects prospective members to training information and an enquiry form.",
     websiteName: "Dino Gym",
     websiteUrl: "https://dinogym-sepia.vercel.app/",
     websiteDescription:
-      "Dynamic fitness brand website with powerful imagery, class schedules, trainer profiles, and a seamless membership portal.",
+      "A fitness website with training information, social updates and a membership enquiry form.",
     image: "/g (1).png",
     screenshots: [
-      { src: "/g (1).png", alt: "Gym homepage hero", ratio: 16 / 9 },
-      { src: "/g (2).png", alt: "Class schedule overview", ratio: 16 / 9 },
-      { src: "/g (3).png", alt: "Trainer profiles", ratio: 16 / 9 },
-      { src: "/g (4).png", alt: "Membership plans", ratio: 16 / 9 },
-      { src: "/g (5).png", alt: "Workout gallery", ratio: 16 / 9 },
-      { src: "/g (6).png", alt: "Testimonials section", ratio: 16 / 9 },
-      { src: "/g (7).png", alt: "Contact and location", ratio: 16 / 9 },
+      { src: "/g (1).png", alt: "Dino Gym website with training enquiry links", ratio: 3 / 4 },
+      { src: "/g (5).png", alt: "Dino Gym social updates section", ratio: 3 / 4 },
+      { src: "/g (6).png", alt: "Dino Gym membership enquiry section", ratio: 3 / 4 },
+      { src: "/g (7).png", alt: "Dino Gym visitor contact form", ratio: 3 / 4 },
     ],
   },
   {
@@ -90,7 +77,7 @@ export const clients: ClientProject[] = [
     id: "armburst-gym",
     title: "ARMBURST Gym — Fitness Center",
     description:
-      "A bold, high-intensity website for ARMBURST Gym. Elevated the brand's online presence and streamlined membership inquiries.",
+      "A fitness centre website presenting training programmes, facilities and membership enquiries.",
     websiteName: "ARMBURST Gym",
     websiteUrl: "https://armburstgym.tnwebz.com",
     websiteDescription:
@@ -104,18 +91,18 @@ export const clients: ClientProject[] = [
     id: "dry-fruits-nuts",
     title: "Dry Fruits & Nuts — E-Commerce",
     description:
-      "A clean, appetite-driven storefront for premium dry fruits. Streamlined checkout flow increased conversions by 70%.",
+      "An online dry-fruit shop with a product catalogue, product detail pages and checkout.",
     websiteName: "Dry Fruits & Nuts",
     websiteUrl: "https://nuts-green.vercel.app/checkout.html",
     websiteDescription:
       "Artisan dry-fruit marketplace with curated product displays, nutritional info cards, and a frictionless checkout experience.",
     image: "/n (1).png",
     screenshots: [
-      { src: "/n (1).png", alt: "Store homepage hero", ratio: 16 / 9 },
-      { src: "/n (2).png", alt: "Product catalog grid", ratio: 16 / 9 },
-      { src: "/n (3).png", alt: "Product detail view", ratio: 16 / 9 },
-      { src: "/n (4).png", alt: "Cart and checkout", ratio: 16 / 9 },
-      { src: "/n (5).png", alt: "About and brand story", ratio: 16 / 9 },
+      { src: "/n (1).png", alt: "Dry Fruits & Nuts storefront with product categories", ratio: 3 / 4 },
+      { src: "/n (2).png", alt: "Walnuts and dates in the product catalogue", ratio: 3 / 4 },
+      { src: "/n (6).png", alt: "Chia seeds product page with price and quantity selector", ratio: 16 / 9 },
+      { src: "/n (5).png", alt: "Shopping basket with checkout options", ratio: 3 / 4 },
+      { src: "/n (3).png", alt: "Delivery details form for an order", ratio: 3 / 4 },
     ],
   },
   {
@@ -129,7 +116,11 @@ export const clients: ClientProject[] = [
       "Artisan candles storefront showcasing premium hand-poured candles, scent notes, aesthetic decor collections, and easy online ordering.",
     image: "/lit.png",
     screenshots: [
-      { src: "/lit.png", alt: "Light's Up Candles homepage hero", ratio: 16 / 9 },
+      { src: "/lit.png", alt: "Light's Up Candles storefront", ratio: 3 / 4 },
+      { src: "/c (2).png", alt: "Candle studio story and product details", ratio: 16 / 9 },
+      { src: "/c (3).png", alt: "Aromatic and gift candle collections", ratio: 16 / 9 },
+      { src: "/c (4).png", alt: "Candle product catalogue with add-to-cart options", ratio: 16 / 9 },
+      { src: "/c (5).png", alt: "Candle order basket and delivery form", ratio: 16 / 9 },
     ],
   },
 ];

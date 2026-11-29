@@ -17,7 +17,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     // Load from session storage so it expires when tab closes
     const stored = sessionStorage.getItem("tnwebz_admin_mode");
     if (stored === "true") {
-      setIsAdmin(true);
+      queueMicrotask(() => setIsAdmin(true));
     }
   }, []);
 

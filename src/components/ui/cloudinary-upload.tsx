@@ -88,8 +88,8 @@ export function CloudinaryUpload({ onUploadSuccess, disabled = false, maxFilesPe
       
       // Pass the urls to parent
       onUploadSuccess(uploadedUrls);
-    } catch (err: any) {
-      setError(err.message || "An error occurred during upload.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "An error occurred during upload.");
     } finally {
       setIsUploading(false);
     }

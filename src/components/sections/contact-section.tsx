@@ -1,12 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { openWhatsApp } from "@/lib/whatsapp";
+import { SITE_CONFIG } from "@/lib/seo-config";
+
+interface ProjectEnquiry {
+  name: string;
+  email: string;
+  message: string;
+  projectType: string[];
+}
 
 interface ContactSectionProps {
   /**
@@ -34,7 +41,7 @@ interface ContactSectionProps {
    * Callback function when the form is submitted.
    * @param data The form data.
    */
-  onSubmit?: (data: any) => void;
+  onSubmit?: (data: ProjectEnquiry) => void;
 }
 
 const defaultSocialLinks = [
@@ -59,24 +66,19 @@ const defaultSocialLinks = [
 ];
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
-  title = "We can turn your dream project into reality",
-  mainMessage = "Let's talk! ",
-  contactEmail = "tnwebzz@gmail.com",
+  title = "Tell us about your project",
+  mainMessage = "Contact TNWebz",
+  contactEmail = SITE_CONFIG.email,
   socialLinks = defaultSocialLinks,
   onSubmit,
 }) => {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<ProjectEnquiry>({
     name: "",
     email: "",
     message: "",
     projectType: [] as string[],
   });
 
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -110,13 +112,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       }\n\n` +
       `---\n*Sent from TNWebz Contact Form*`;
 
-    openWhatsApp("918608113558", message);
+    window.location.assign("https://wa.me/918608113558?text=" + encodeURIComponent(message));
   };
 
   const projectTypeOptions = [
     "Website",
     "Mobile App",
     "Web App",
+    "Custom Software",
     "E-Commerce",
     "Brand Identity",
     "3D & Animation",
@@ -130,28 +133,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       id="contact"
       className="relative min-h-screen w-full overflow-hidden bg-background"
     >
-      {/* Animated Bubbles Background */}
-      <div className="absolute inset-0 transition-all duration-500 ease-in-out">
-        {/* Animated Bubbles */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          {mounted &&
-            Array.from({ length: 15 }).map((_, i) => (
-              <div
-                key={i}
-                className="absolute bg-white/20 rounded-full animate-bubble opacity-0"
-                style={{
-                  width: `${Math.random() * 20 + 10}px`,
-                  height: `${Math.random() * 20 + 10}px`,
-                  left: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 10}s`,
-                  animationDuration: `${Math.random() * 20 + 10}s`,
-                  top: `${Math.random() * 100}%`, // Initial random top position
-                }}
-              />
-            ))}
-        </div>
-      </div>
-
       {/* Main Content Overlay */}
       <div className="relative z-10 flex flex-col items-center justify-between w-full h-full p-4 md:p-8 lg:p-12">
         {/* Main Section - Grid Layout */}
@@ -190,7 +171,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     >
                       <img
                         src={link.iconSrc}
-                        alt={link.name}
+                        alt=""
+                        width={16}
+                        height={16}
+                        loading="lazy"
                         className="h-4 w-4 dark:invert"
                       />
                     </a>
@@ -202,14 +186,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <hr className="my-6 border-border" />
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <p className="text-muted-foreground">Leave us a brief message</p>
+            <noscript><style>{"#whatsapp-enquiry { display: none }"}</style><a href="https://wa.me/918608113558" className="underline">Start a WhatsApp enquiry</a></noscript>
+            <form id="whatsapp-enquiry" method="post" onSubmit={handleSubmit} data-enquiry-channel="whatsapp" className="space-y-6">
+              <p className="text-muted-foreground">Prepare your message here, then review and send it in WhatsApp.</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Your name</Label>
                   <Input
                     id="name"
                     name="name"
+                    autoComplete="name"
                     placeholder="Your name"
                     value={formData.name}
                     onChange={handleChange}
@@ -221,6 +207,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <Input
                     id="email"
                     name="email"
+                    autoComplete="email"
                     type="email"
                     placeholder="Email"
                     value={formData.email}
@@ -245,8 +232,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 />
               </div>
 
-              <div className="space-y-4">
-                <p className="text-muted-foreground">I'm looking for...</p>
+              <fieldset className="space-y-4">
+                <legend className="text-muted-foreground">Which services are you interested in?</legend>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {projectTypeOptions.map((option) => (
                     <div key={option} className="flex items-center space-x-2">
@@ -266,40 +253,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     </div>
                   ))}
                 </div>
-              </div>
+              </fieldset>
 
               <Button
                 type="submit"
                 className="w-full text-white bg-zinc-900 hover:bg-zinc-800"
               >
-                Send a message
+                Continue to WhatsApp
               </Button>
             </form>
           </div>
         </div>
       </div>
 
-      {/* CSS for bubble animation */}
-      <style>{`
-        @keyframes bubble {
-          0% {
-            transform: translateY(0) translateX(0) scale(0.5);
-            opacity: 0;
-          }
-          50% {
-            opacity: 1;
-          }
-          100% {
-            transform: translateY(-100vh) translateX(calc(var(--rand-x-offset) * 10vw)) scale(1.2);
-            opacity: 0;
-          }
-        }
-        .animate-bubble {
-          animation: bubble var(--animation-duration, 15s) ease-in-out infinite;
-          animation-fill-mode: forwards;
-          --rand-x-offset: 1; /* Fallback */
-        }
-      `}</style>
     </section>
   );
 };

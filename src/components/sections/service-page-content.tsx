@@ -1,24 +1,9 @@
 // src/components/sections/service-page-content.tsx
-"use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { ProjectFaqs } from "@/components/sections/project-faqs";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ServiceData } from "@/lib/services-data";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 15 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
-const stagger = {
-  visible: { transition: { staggerChildren: 0.08 } },
-};
 
 export function ServicePageContent({
   service,
@@ -27,8 +12,6 @@ export function ServicePageContent({
   service: ServiceData;
   relatedServices: { slug: string; name: string; shortName: string }[];
 }) {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
   return (
     <main className="min-h-screen bg-[#f5f5f3]">
       {/* Breadcrumb */}
@@ -60,33 +43,25 @@ export function ServicePageContent({
       </div>
 
       {/* Hero */}
-      <motion.section
-        initial="hidden"
-        animate="visible"
-        variants={stagger}
-        className="max-w-6xl mx-auto px-4 sm:px-8 pb-16"
-      >
-        <motion.p
-          variants={fadeUp}
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-16">
+        <p
           className="text-zinc-600 text-sm font-medium uppercase tracking-wider mb-4"
         >
           {service.name}
-        </motion.p>
-        <motion.h1
-          variants={fadeUp}
+        </p>
+        <h1
           className="text-3xl sm:text-4xl md:text-5xl font-medium text-zinc-900 mb-6 tracking-tight max-w-3xl"
         >
           {service.h1}
-        </motion.h1>
-        <motion.p
-          variants={fadeUp}
+        </h1>
+        <p
           className="text-lg text-zinc-600 max-w-2xl leading-relaxed"
         >
           {service.heroDescription}
-        </motion.p>
+        </p>
 
         {/* CTA */}
-        <motion.div variants={fadeUp} className="mt-8">
+        <div className="mt-8">
           <a
             href="https://wa.me/918608113558"
             target="_blank"
@@ -96,8 +71,8 @@ export function ServicePageContent({
             Discuss Your Project
             <ArrowRight className="w-4 h-4" />
           </a>
-        </motion.div>
-      </motion.section>
+        </div>
+      </section>
 
       {/* Overview */}
       <section className="max-w-6xl mx-auto px-4 sm:px-8 py-16 border-t border-zinc-200/60">
@@ -207,35 +182,7 @@ export function ServicePageContent({
         <h2 className="text-2xl font-medium text-zinc-900 mb-8">
           Frequently Asked Questions
         </h2>
-        <div className="space-y-3">
-          {service.faqs.map((faq, i) => (
-            <div
-              key={i}
-              className="bg-white border border-zinc-200/80 rounded-xl overflow-hidden"
-            >
-              <button
-                onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-zinc-50 transition-colors"
-              >
-                <span className="text-zinc-900 font-medium text-sm pr-4">
-                  {faq.question}
-                </span>
-                <ChevronDown
-                  className={`w-5 h-5 text-zinc-400 flex-shrink-0 transition-transform duration-200 ${
-                    openFaq === i ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              {openFaq === i && (
-                <div className="px-6 pb-4">
-                  <p className="text-zinc-600 text-sm leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
+        <ProjectFaqs faqs={service.faqs} />
       </section>
 
       {/* Related Services */}
@@ -271,6 +218,7 @@ export function ServicePageContent({
         </h2>
         <div className="flex flex-wrap gap-3">
           {[
+            { name: "Chengalpattu", slug: "chengalpattu" },
             { name: "Chennai", slug: "chennai" },
             { name: "Tambaram", slug: "tambaram" },
             { name: "Guindy", slug: "guindy" },
@@ -279,7 +227,6 @@ export function ServicePageContent({
             { name: "Chromepet", slug: "chromepet" },
             { name: "Pallavaram", slug: "pallavaram" },
             { name: "Avadi", slug: "avadi" },
-            { name: "Chengalpattu", slug: "chengalpattu" },
             { name: "Mahabalipuram", slug: "mahabalipuram" },
           ].map((loc) => (
             <Link

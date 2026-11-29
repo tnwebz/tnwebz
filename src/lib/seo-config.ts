@@ -32,5 +32,9 @@ export const ALL_SERVICE_AREAS = [
   "Maraimalai Nagar",
   "Kanchipuram",
   "Chengalpattu",
+  "Singaperumal Koil",
+  "Kelambakkam",
+  "Urapakkam",
+  "Siruseri",
   "Mahabalipuram",
 ] as const;

@@ -1,37 +1,39 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/ui/navbar";
 import Footer from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import { AdminProvider } from "@/lib/AdminContext";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "../../public/fonts-geist-latin.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "../../public/fonts-geist-mono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tnwebz.com"),
   title: {
-    default: "Website & App Development Company in Chennai | TNWebz",
+    default: "Website, App & Custom Software Development in Chengalpattu & Chennai | TNWebz",
     template: "%s | TNWebz",
   },
   description:
-    "TNWebz is a website and app development studio in Chennai, Tamil Nadu. We build custom websites, business websites, e-commerce stores, web applications, and mobile apps for businesses across Chennai, Tambaram, Guindy, Kanchipuram, and surrounding areas.",
+    "TNWebz is a website, mobile app, and custom software development studio serving Chengalpattu district, Maraimalai Nagar, Guduvanchery, Tambaram, and Chennai.",
   keywords: [
+    "website development Chengalpattu",
+    "custom software development Chengalpattu",
+    "mobile app development Chengalpattu",
     "website development Chennai",
-    "web developer Chennai",
+    "web developer Chengalpattu",
     "app development Chennai",
-    "website designer Chennai",
     "business website development",
-    "e-commerce development",
-    "mobile app development",
     "TNWebz",
   ],
   authors: [{ name: "TNWebz" }],
@@ -41,9 +43,9 @@ export const metadata: Metadata = {
     canonical: "https://tnwebz.com",
   },
   openGraph: {
-    title: "Website & App Development Company in Chennai | TNWebz",
+    title: "Website, App & Custom Software Development in Chengalpattu & Chennai | TNWebz",
     description:
-      "TNWebz builds custom websites, mobile apps, and web applications for businesses in Chennai and surrounding areas. Transform your ideas into stunning digital experiences.",
+      "TNWebz builds custom websites, mobile apps, and custom software for businesses across Chengalpattu district and Chennai.",
     url: "https://tnwebz.com",
     siteName: "TNWebz",
     locale: "en_IN",
@@ -51,9 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website & App Development Company in Chennai | TNWebz",
+    title: "Website, App & Custom Software Development in Chengalpattu & Chennai | TNWebz",
     description:
-      "TNWebz builds custom websites, mobile apps, and web applications for businesses in Chennai and surrounding areas.",
+      "TNWebz builds custom websites, mobile apps, and custom software for businesses across Chengalpattu district and Chennai.",
   },
   robots: {
     index: true,
