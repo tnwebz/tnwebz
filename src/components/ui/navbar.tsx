@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { Menu, X, Shield, ShieldCheck } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useAdmin } from "@/lib/AdminContext";
 
 const NAV_LINKS = [
@@ -42,10 +42,10 @@ export function Navbar() {
     if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
   }, []);
 
-  const handleShieldClick = () => {
+  const handleLogoClick = () => {
     if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
     clickCount.current += 1;
-    if (clickCount.current < (isAdmin ? 2 : 3)) {
+    if (clickCount.current < 3) {
       clickTimeoutRef.current = setTimeout(() => { clickCount.current = 0; }, 1000);
       return;
     }
@@ -82,22 +82,12 @@ export function Navbar() {
       >
         <div className="mx-auto flex flex-col">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              {/* Desktop Shield */}
+            <div className="flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight text-black">
               <button
-                onClick={handleShieldClick}
-                className="hidden lg:flex items-center justify-center text-zinc-400 hover:text-zinc-600 transition-colors"
-                aria-label="Toggle Mode"
-              >
-                {isAdmin ? (
-                  <ShieldCheck className="h-5 w-5 text-green-600" />
-                ) : (
-                  <Shield className="h-5 w-5" />
-                )}
-              </button>
-              <Link
-                href="/"
-                className="flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight text-black"
+                type="button"
+                onClick={handleLogoClick}
+                className="flex items-center justify-center cursor-pointer focus:outline-none"
+                aria-label="TNWebz Logo"
               >
                 <Image
                   src="/brand/tnwebz-z.svg"
@@ -105,6 +95,8 @@ export function Navbar() {
                   width={36}
                   height={36}
                 />
+              </button>
+              <Link href="/" className="text-black">
                 TNWebz
               </Link>
             </div>
@@ -151,18 +143,6 @@ export function Navbar() {
                   {link.label}
                 </a>
               ))}
-              {/* Mobile Shield */}
-              <button
-                onClick={handleShieldClick}
-                className="flex items-center justify-start text-zinc-400 hover:text-zinc-600 transition-colors pt-2 border-t border-zinc-100"
-                aria-label="Toggle Mode"
-              >
-                {isAdmin ? (
-                  <ShieldCheck className="h-5 w-5 text-green-600" />
-                ) : (
-                  <Shield className="h-5 w-5" />
-                )}
-              </button>
             </nav>
           )}
         </div>
@@ -181,7 +161,12 @@ export function Navbar() {
             </button>
             <div className="mb-6">
               <div className="w-12 h-12 bg-zinc-100 rounded-full flex items-center justify-center mb-4">
-                <Shield className="w-6 h-6 text-zinc-900" />
+                <Image
+                  src="/brand/tnwebz-z.svg"
+                  alt=""
+                  width={28}
+                  height={28}
+                />
               </div>
               <h3 className="text-xl font-bold text-zinc-900">Admin Access</h3>
               <p className="text-sm text-zinc-500 mt-1">
