@@ -2,10 +2,10 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
-import { trackConversionEvent } from "@/lib/analytics";
+import { isValidGa4MeasurementId, trackConversionEvent } from "@/lib/analytics";
 
-const GA4_ID = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID || "";
-const IS_VALID_GA4_ID = /^G-[A-Z0-9]+$/i.test(GA4_ID);
+const measurementId = (process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? "").trim();
+const IS_VALID_GA4_ID = isValidGa4MeasurementId(measurementId);
 
 export function Ga4Scripts() {
   useEffect(() => {
@@ -39,7 +39,7 @@ export function Ga4Scripts() {
   return (
     <>
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
         strategy="afterInteractive"
       />
       <Script id="tnwebz-ga4-init" strategy="afterInteractive">
@@ -48,7 +48,7 @@ export function Ga4Scripts() {
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${GA4_ID}', {
+          gtag('config', '${measurementId}', {
             anonymize_ip: true,
             cookie_domain: window.location.hostname === 'tnwebz.com' ? 'tnwebz.com' : 'auto'
           });

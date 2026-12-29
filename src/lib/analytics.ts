@@ -24,6 +24,14 @@ declare global {
   }
 }
 
+export function normalizeGa4MeasurementId(raw?: string | null): string {
+  return (raw ?? "").trim();
+}
+
+export function isValidGa4MeasurementId(measurementId: string): boolean {
+  return /^G-[A-Z0-9]+$/i.test(measurementId);
+}
+
 export function trackConversionEvent(
   eventName: ConversionEventName,
   params: SafeConversionParams = {}
