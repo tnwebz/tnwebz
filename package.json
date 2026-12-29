@@ -43,7 +43,12 @@
     "autopilot:notify-test": "node --no-warnings --experimental-strip-types automation/cli.ts notify-test",
     "autopilot:pending-changes": "node --no-warnings --experimental-strip-types automation/cli.ts pending-changes",
     "autopilot:review": "node --no-warnings --experimental-strip-types automation/cli.ts review",
-    "autopilot:git-status": "node --no-warnings --experimental-strip-types automation/cli.ts git-status"
+    "autopilot:git-status": "node --no-warnings --experimental-strip-types automation/cli.ts git-status",
+    "autopilot:google-login": "node --no-warnings --experimental-strip-types automation/cli.ts google-login",
+    "autopilot:gsc-test": "node --no-warnings --experimental-strip-types automation/cli.ts gsc-test",
+    "autopilot:psi-test": "node --no-warnings --experimental-strip-types automation/cli.ts psi-test",
+    "autopilot:bing-test": "node --no-warnings --experimental-strip-types automation/cli.ts bing-test",
+    "autopilot:indexnow-test": "node --no-warnings --experimental-strip-types automation/cli.ts indexnow-test"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

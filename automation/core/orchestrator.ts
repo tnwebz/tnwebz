@@ -307,7 +307,7 @@ export async function runAutopilotCycle(
           VALUES (?, ?, 'gsc', ?, ?, ?, ?, ?, ?, ?, 0, ?)
         `);
         for (const w of gsc.windows) {
-          spStmt.run(runId, config.siteId, w.windowLabel, w.dateStart, w.dateEnd, w.clicks, w.impressions, w.ctr, w.position, capturedAt);
+          spStmt.run(runId, config.siteId, w.windowLabel, w.startDate, w.endDate, w.clicks, w.impressions, w.ctr, w.position, capturedAt);
         }
         const kwStmt = db.db.prepare(`
           INSERT INTO keyword_history (run_id, site_id, source, window_label, query, page_url, clicks, impressions, ctr, position, recorded_at)

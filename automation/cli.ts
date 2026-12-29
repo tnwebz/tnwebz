@@ -6,6 +6,17 @@ import { AutopilotDatabase } from "./database/client.ts";
 import { runAutopilotCycle } from "./core/orchestrator.ts";
 import { evaluateDueState, evaluateHybridSchedule } from "./scheduler/due-check.ts";
 import { sendWindowsToastNotification } from "./notifications/notifier.ts";
+import { runDesktopOAuthLogin } from "./integrations/google-auth.ts";
+import {
+  fetchSitemapUrlsForInspection,
+  inspectUrlsBatch,
+  normalizeMainDomainUrl,
+  runGscSync,
+  verifyGscPropertyAccess,
+} from "./integrations/gsc.ts";
+import { assignPriorityGroup } from "./monitors/indexing-monitor.ts";
+import { runSinglePsiCheck } from "./monitors/performance-monitor.ts";
+import { filterEligibleIndexNowUrls, runBingSync, submitIndexNowBatch } from "./integrations/bing.ts";
 import { getDashboardSummarySnapshot, getIntelligenceDashboardSnapshot } from "./reports/report-writer.ts";
 import { crawlWebsite } from "./crawlers/site-crawler.ts";
 import { analyzeKeywordOpportunities, detectCannibalization } from "./analyzers/keyword-intelligence.ts";
@@ -246,6 +257,8 @@ async function main(): Promise<void> {
           "automation/tests/hybrid-gemini.test.ts",
           "automation/tests/hybrid-scheduler.test.ts",
           "automation/tests/git-push.test.ts",
+          "automation/tests/google-oauth.test.ts",
+          "automation/tests/indexnow.test.ts",
         ],
         { stdio: "inherit" }
       );
@@ -348,6 +361,296 @@ async function main(): Promise<void> {
         branch: config.gitBranch,
         recentPushes: pushes,
       });
+      return;
+    }
+
+    case "google-login": {
+      const jsonIdx = args.indexOf("--json");
+      const sourceJsonPath = jsonIdx >= 0 ? args[jsonIdx + 1] : undefined;
+      const loginRes = await runDesktopOAuthLogin({ sourceJsonPath });
+      const propCheck = await verifyGscPropertyAccess(config);
+      printJson({
+        ...loginRes,
+        gscProperty: config.gscPropertyUrl,
+        propertyVerified: propCheck.ok,
+        permissionLevel: propCheck.permissionLevel ?? null,
+        propertyReason: propCheck.reason ?? null,
+      });
+      if (!propCheck.ok) process.exitCode = 1;
+      return;
+    }
+
+    case "gsc-test": {
+      const propCheck = await verifyGscPropertyAccess(config);
+      if (!propCheck.ok) {
+        printJson({ ok: false, property: config.gscPropertyUrl, reason: propCheck.reason });
+        process.exitCode = 1;
+        return;
+      }
+
+      const db = new AutopilotDatabase(config.dbPath);
+      db.ensureWebsite(config.siteId, config.siteUrl, "TNWebz");
+      db.seedHistoricalBaseline(config.siteId);
+      db.reclassifyPreDeploymentBaseline(config.siteId);
+
+      const sitemapUrls = await fetchSitemapUrlsForInspection(config.siteUrl, config.apiTimeoutMs);
+      const alreadyInspectedRows = db.db
+        .prepare("SELECT DISTINCT url FROM indexing_history WHERE site_id = ?")
+        .all(config.siteId) as { url: string }[];
+      const alreadyInspected = new Set(
+        alreadyInspectedRows.map((r) => normalizeMainDomainUrl(r.url)).filter((u): u is string => u !== null)
+      );
+      const toInspect = args.includes("--force")
+        ? sitemapUrls
+        : sitemapUrls.filter((u) => !alreadyInspected.has(u));
+
+      const newInspections =
+        toInspect.length > 0 ? await inspectUrlsBatch(config, toInspect, 60) : [];
+
+      const gscRes = await runGscSync(config, [], { maxInspect: 0 });
+      const last28 = gscRes.windows.find((w) => w.windowLabel === "last_28d");
+      const last90 = gscRes.windows.find((w) => w.windowLabel === "last_90d");
+
+      const nowIso = new Date().toISOString();
+      if (last28) {
+        db.recordPreDeploymentBaseline(
+          config.siteId,
+          last28.startDate,
+          last28.endDate,
+          last28.clicks,
+          last28.impressions,
+          last28.ctr,
+          last28.position
+        );
+      }
+
+      if (newInspections.length > 0) {
+        db.transaction(() => {
+          const stmt = db.db.prepare(
+            `INSERT INTO indexing_history (run_id, site_id, url, priority_group, verdict, coverage_state, google_canonical, user_canonical, last_crawl_time, checked_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          );
+          for (const idx of newInspections) {
+            stmt.run(
+              "gsc-test-reconcile-54",
+              config.siteId,
+              idx.url,
+              assignPriorityGroup(idx.url),
+              idx.verdict,
+              idx.coverageState,
+              idx.googleCanonical,
+              idx.userCanonical,
+              idx.lastCrawlTime,
+              nowIso
+            );
+          }
+        });
+      }
+
+      const storedIdx = db.db
+        .prepare(
+          `SELECT url, verdict, coverage_state FROM indexing_history
+           WHERE site_id = ? AND id IN (SELECT MAX(id) FROM indexing_history WHERE site_id = ? GROUP BY url)`
+        )
+        .all(config.siteId, config.siteId) as { url: string; verdict: string; coverage_state: string }[];
+
+      const sitemapSet = new Set(sitemapUrls);
+      const reconciled = storedIdx.filter((r) => {
+        const norm = normalizeMainDomainUrl(r.url);
+        return norm !== null && sitemapSet.has(norm);
+      });
+
+      const indexedUrls = reconciled.filter((r) => r.verdict === "PASS").map((r) => r.url).sort();
+      const unindexedCount = reconciled.filter((r) => r.verdict === "NEUTRAL" || r.verdict === "FAIL").length;
+      const unknownCount = reconciled.filter((r) => r.verdict === "UNKNOWN").length;
+      const failedCount = reconciled.filter((r) => r.verdict === "FAILED").length;
+
+      // Provisional deployment first full reporting day
+      const firstFullDay = "2026-12-30";
+      const finalizedEndDate = last28?.endDate ?? "2026-12-26";
+      const daysSinceDeploy = Math.floor(
+        (Date.parse(finalizedEndDate) - Date.parse(firstFullDay)) / (86400 * 1000)
+      );
+      const comparisonStatus = (targetDays: number) =>
+        daysSinceDeploy >= targetDays ? "READY" : "INSUFFICIENT_FINALIZED_DATA";
+
+      db.close();
+
+      printJson({
+        ok: gscRes.status === "CONFIGURED",
+        property: config.gscPropertyUrl,
+        permissionLevel: propCheck.permissionLevel,
+        sitemapUrlCount: sitemapUrls.length,
+        reconciledCount: reconciled.length,
+        newlyInspectedCount: newInspections.length,
+        newlyInspectedUrls: newInspections.map((i) => ({ url: i.url, verdict: i.verdict, coverageState: i.coverageState })),
+        indexedCount: indexedUrls.length,
+        unindexedCount,
+        unknownCount,
+        failedCount,
+        indexedUrls,
+        preDeployment28dBaseline: last28
+          ? {
+              label: "pre_deployment_28d_baseline",
+              startDate: last28.startDate,
+              endDate: last28.endDate,
+              clicks: last28.clicks,
+              impressions: last28.impressions,
+              ctr: last28.ctr,
+              position: last28.position,
+            }
+          : null,
+        postDeploymentComparisons: {
+          provisionalFirstFullDay: firstFullDay,
+          finalizedDataThrough: finalizedEndDate,
+          days7: comparisonStatus(7),
+          days14: comparisonStatus(14),
+          days28: comparisonStatus(28),
+        },
+        last90DaysAggregate: last90
+          ? {
+              startDate: last90.startDate,
+              endDate: last90.endDate,
+              clicks: last90.clicks,
+              impressions: last90.impressions,
+              ctr: last90.ctr,
+              position: last90.position,
+            }
+          : null,
+        reason: gscRes.reason ?? null,
+      });
+      if (gscRes.status !== "CONFIGURED") process.exitCode = 1;
+      return;
+    }
+
+    case "psi-test": {
+      const targetUrl = `${config.siteUrl.replace(/\/+$/, "")}/`;
+      const mobile = await runSinglePsiCheck(targetUrl, "mobile", config.psiApiKey, config.apiTimeoutMs);
+      const desktop = await runSinglePsiCheck(targetUrl, "desktop", config.psiApiKey, config.apiTimeoutMs);
+
+      const db = new AutopilotDatabase(config.dbPath);
+      db.ensureWebsite(config.siteId, config.siteUrl, "TNWebz");
+      const nowIso = new Date().toISOString();
+      for (const r of [mobile, desktop]) {
+        if (!r.ok) continue;
+        db.db
+          .prepare(
+            `INSERT INTO page_performance (run_id, site_id, url, strategy, source, lcp_ms, cls, tbt_ms, fcp_ms, speed_index_ms, accessibility_score, js_transfer_kb, recorded_at)
+             VALUES (?, ?, ?, ?, 'psi_lab', ?, ?, ?, ?, ?, ?, NULL, ?)`
+          )
+          .run(
+            "psi-test-live",
+            config.siteId,
+            r.url,
+            r.strategy,
+            r.labMetrics.lcpMs,
+            r.labMetrics.cls,
+            r.labMetrics.tbtMs,
+            r.labMetrics.fcpMs,
+            r.labMetrics.speedIndexMs,
+            r.scores.accessibility !== null ? r.scores.accessibility / 100 : null,
+            nowIso
+          );
+      }
+      db.close();
+
+      printJson({
+        ok: mobile.ok && desktop.ok,
+        url: targetUrl,
+        mobile,
+        desktop,
+      });
+      if (!mobile.ok || !desktop.ok) process.exitCode = 1;
+      return;
+    }
+
+    case "bing-test": {
+      const bingRes = await runBingSync(config);
+      if (bingRes.status === "CONFIGURED") {
+        const db = new AutopilotDatabase(config.dbPath);
+        db.ensureWebsite(config.siteId, config.siteUrl, "TNWebz");
+        const nowIso = new Date().toISOString();
+        const today = nowIso.slice(0, 10);
+        db.transaction(() => {
+          db.db
+            .prepare(
+              `INSERT INTO search_performance (run_id, site_id, source, window_label, date_start, date_end, clicks, impressions, ctr, avg_position, is_baseline, recorded_at)
+               VALUES (?, ?, 'bing', 'bing_all_available', ?, ?, ?, ?, ?, NULL, 0, ?)`
+            )
+            .run(
+              "bing-test-live",
+              config.siteId,
+              today,
+              today,
+              bingRes.totalClicks,
+              bingRes.totalImpressions,
+              bingRes.ctr,
+              nowIso
+            );
+          const kwStmt = db.db.prepare(
+            `INSERT INTO keyword_history (run_id, site_id, source, window_label, query, page_url, clicks, impressions, ctr, position, recorded_at)
+             VALUES (?, ?, 'bing', 'bing_all_available', ?, NULL, ?, ?, ?, ?, ?)`
+          );
+          for (const q of bingRes.topQueries) {
+            kwStmt.run(
+              "bing-test-live",
+              config.siteId,
+              q.query,
+              q.clicks,
+              q.impressions,
+              q.ctr,
+              q.avgImpressionPosition,
+              nowIso
+            );
+          }
+        });
+        db.close();
+      }
+      printJson(bingRes);
+      if (bingRes.status !== "CONFIGURED") process.exitCode = 1;
+      return;
+    }
+
+    case "indexnow-test": {
+      const key = config.indexnowKey;
+      const keyValidFormat = /^[a-zA-Z0-9-]{8,128}$/.test(key);
+      const distinctFromBing = Boolean(key) && key !== config.bingApiKey;
+      const localKeyPath = path.resolve(process.cwd(), "public", `${key}.txt`);
+      const localFileExists = Boolean(key) && fs.existsSync(localKeyPath);
+      const localFileMatches =
+        localFileExists && fs.readFileSync(localKeyPath, "utf8") === key;
+
+      const sitemapUrls = await fetchSitemapUrlsForInspection(config.siteUrl, config.apiTimeoutMs);
+      const db = new AutopilotDatabase(config.dbPath);
+      db.ensureWebsite(config.siteId, config.siteUrl, "TNWebz");
+      const filtered = filterEligibleIndexNowUrls(
+        db,
+        config.siteId,
+        sitemapUrls.map((url) => ({ url, contentFingerprint: "sitemap_check" }))
+      );
+      db.close();
+
+      const dryRes = await submitIndexNowBatch(
+        { ...config, dryRun: true, indexnowSubmit: false },
+        filtered.eligible.map((e) => e.url)
+      );
+
+      printJson({
+        ok: keyValidFormat && distinctFromBing && localFileMatches,
+        keyConfigured: Boolean(key),
+        keyValidFormat,
+        distinctFromBingKey: distinctFromBing,
+        localVerificationFileExists: localFileExists,
+        localVerificationFileMatches: localFileMatches,
+        liveSubmissionEnabled: config.indexnowSubmit,
+        sitemapUrlCount: sitemapUrls.length,
+        eligibleCount: filtered.eligible.length,
+        skippedDuplicateCount: filtered.skippedDuplicate,
+        skippedIneligibleCount: filtered.skippedIneligible,
+        dryRunSubmission: dryRes,
+        note: "Live submission disabled until public/<INDEXNOW_KEY>.txt is deployed and publicly accessible.",
+      });
+      if (!keyValidFormat || !distinctFromBing || !localFileMatches) process.exitCode = 1;
       return;
     }
 

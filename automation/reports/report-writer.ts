@@ -22,6 +22,7 @@ import { addHoursIso, formatIst, istDateFolder, nowUtcIso } from "../utils/time.
 import { writeHtmlSummaryReport } from "./scheduled-reports.ts";
 import { AiProviderClient } from "../integrations/ai-provider.ts";
 import { HYBRID_SCHEDULE_GROUPS } from "../scheduler/due-check.ts";
+import { hasDesktopOAuthConfigured } from "../integrations/google-auth.ts";
 
 function csvCell(val: string | number | boolean | null | undefined): string {
   const s = val === null || val === undefined ? "" : String(val);
@@ -142,8 +143,8 @@ export function writeAutopilotReport(input: ReportBundleInput): string {
       ["window", "dateStart", "dateEnd", "clicks", "impressions", "ctr", "position"],
       input.gsc.windows.map((w) => [
         w.windowLabel,
-        w.dateStart,
-        w.dateEnd,
+        w.startDate,
+        w.endDate,
         w.clicks,
         w.impressions,
         w.ctr,
@@ -370,7 +371,10 @@ export function getDashboardSummarySnapshot(
     totalPages: pageCountRow.cnt,
     openIssuesBySeverity,
     integrations: {
-      gsc: config.googleServiceAccountKeyPath ? "CONFIGURED" : "UNCONFIGURED",
+      gsc:
+        config.googleServiceAccountKeyPath || hasDesktopOAuthConfigured(path.dirname(config.dbPath))
+          ? "CONFIGURED"
+          : "UNCONFIGURED",
       ga4: config.googleServiceAccountKeyPath && config.ga4PropertyId ? "CONFIGURED" : "UNCONFIGURED",
       bing: config.bingApiKey ? "CONFIGURED" : "UNCONFIGURED",
       indexnow: config.indexnowKey ? "CONFIGURED" : "UNCONFIGURED",

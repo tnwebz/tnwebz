@@ -69,6 +69,107 @@ export class AutopilotDatabase {
       );
   }
 
+  reclassifyPreDeploymentBaseline(siteId: string): void {
+    this.db
+      .prepare(
+        `UPDATE search_performance
+         SET run_id = 'pre-deployment-baseline',
+             source = 'google_search_console_api_pre_deployment_baseline',
+             window_label = 'pre_deployment_28d_baseline'
+         WHERE site_id = ?
+           AND window_label = 'post_deployment_28d_baseline'
+           AND date_end <= '2026-12-26'`
+      )
+      .run(siteId);
+  }
+
+  recordPreDeploymentBaseline(
+    siteId: string,
+    dateStart: string,
+    dateEnd: string,
+    clicks: number,
+    impressions: number,
+    ctr: number,
+    avgPosition: number
+  ): void {
+    this.reclassifyPreDeploymentBaseline(siteId);
+    const existing = this.db
+      .prepare(
+        "SELECT COUNT(*) as c FROM search_performance WHERE site_id = ? AND window_label = 'pre_deployment_28d_baseline' AND is_baseline = 1"
+      )
+      .get(siteId) as { c: number };
+    if (existing.c > 0) return;
+
+    this.db
+      .prepare(
+        `INSERT INTO search_performance
+         (run_id, site_id, source, window_label, date_start, date_end, clicks, impressions, ctr, avg_position, is_baseline, recorded_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`
+      )
+      .run(
+        "pre-deployment-baseline",
+        siteId,
+        "google_search_console_api_pre_deployment_baseline",
+        "pre_deployment_28d_baseline",
+        dateStart,
+        dateEnd,
+        clicks,
+        impressions,
+        ctr,
+        avgPosition,
+        new Date().toISOString()
+      );
+  }
+
+  recordPostDeploymentBaseline(
+    siteId: string,
+    dateStart: string,
+    dateEnd: string,
+    clicks: number,
+    impressions: number,
+    ctr: number,
+    avgPosition: number
+  ): void {
+    if (dateEnd <= "2026-12-26") {
+      this.recordPreDeploymentBaseline(
+        siteId,
+        dateStart,
+        dateEnd,
+        clicks,
+        impressions,
+        ctr,
+        avgPosition
+      );
+      return;
+    }
+    const existing = this.db
+      .prepare(
+        "SELECT COUNT(*) as c FROM search_performance WHERE site_id = ? AND window_label = 'post_deployment_28d_baseline' AND is_baseline = 1"
+      )
+      .get(siteId) as { c: number };
+    if (existing.c > 0) return;
+
+    this.db
+      .prepare(
+        `INSERT INTO search_performance
+         (run_id, site_id, source, window_label, date_start, date_end, clicks, impressions, ctr, avg_position, is_baseline, recorded_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`
+      )
+      .run(
+        "post-deployment-baseline",
+        siteId,
+        "google_search_console_api_aggregate",
+        "post_deployment_28d_baseline",
+        dateStart,
+        dateEnd,
+        clicks,
+        impressions,
+        ctr,
+        avgPosition,
+        new Date().toISOString()
+      );
+  }
+
   checkIntegrity(): boolean {
     const row = this.db.prepare("PRAGMA integrity_check;").get() as { integrity_check: string };
     return row?.integrity_check === "ok";
