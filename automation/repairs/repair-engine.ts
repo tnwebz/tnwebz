@@ -41,7 +41,56 @@ export const REPAIR_ALLOWLIST: RepairRule[] = [
     validationRequirements: ["npm run typecheck"],
     rollbackInstructions: "git checkout -- <targetFile>",
   },
+  {
+    ruleId: "BROKEN_INTERNAL_LINK",
+    problemDescription: "Internal link points to a broken or moved route",
+    riskClassification: "LOW",
+    allowlistedSafeAuto: true,
+    validationRequirements: ["npm run typecheck", "npm run build"],
+    rollbackInstructions: "git checkout -- <targetFile>",
+  },
+  {
+    ruleId: "FAQ_SCHEMA_MISMATCH",
+    problemDescription: "FAQPage JSON-LD text disagrees with visible rendered HTML",
+    riskClassification: "LOW",
+    allowlistedSafeAuto: true,
+    validationRequirements: ["npm run typecheck", "npm run build"],
+    rollbackInstructions: "git checkout -- <targetFile>",
+  },
+  {
+    ruleId: "INVALID_JSONLD",
+    problemDescription: "Malformed JSON-LD structured data block",
+    riskClassification: "MEDIUM",
+    allowlistedSafeAuto: false,
+    validationRequirements: ["npm run typecheck", "npm run build", "Manual review"],
+    rollbackInstructions: "git checkout -- <targetFile>",
+  },
 ];
+
+const UNSAFE_REPAIR_PATH_RE =
+  /(?:^|\/)(?:\.env|pricing|terms|privacy|legal|policy|auth|login|admin|api\/admin|payment|checkout|security|firebase|secrets?)(?:\/|\.|-|_|$)/i;
+
+export function isUnsafeRepairPath(filePath: string): { unsafe: boolean; reason?: string } {
+  const norm = filePath.replace(/\\/g, "/");
+  if (UNSAFE_REPAIR_PATH_RE.test(norm)) {
+    return {
+      unsafe: true,
+      reason: `Refusing automated modification of protected path: ${norm}`,
+    };
+  }
+  return { unsafe: false };
+}
+
+export function isDuplicateRepairAttempt(
+  attemptedKeys: Set<string>,
+  ruleId: string,
+  url: string
+): boolean {
+  const key = `${ruleId}::${url}`;
+  if (attemptedKeys.has(key)) return true;
+  attemptedKeys.add(key);
+  return false;
+}
 
 const ALLOWLIST_BY_RULE = new Map(REPAIR_ALLOWLIST.map((r) => [r.ruleId, r]));
 
@@ -100,6 +149,11 @@ export function applyIsolatedSafeRepair(
   const rule = ALLOWLIST_BY_RULE.get(proposal.ruleId);
   if (!rule || !rule.allowlistedSafeAuto) {
     return { applied: false, rolledBack: false, reason: "Rule not allowlisted for safe auto-repair" };
+  }
+
+  const safetyCheck = isUnsafeRepairPath(proposal.targetFile);
+  if (safetyCheck.unsafe) {
+    return { applied: false, rolledBack: false, reason: safetyCheck.reason ?? "Unsafe target path" };
   }
 
   if (config.mode !== "safe_auto" || !config.autoRepair || config.dryRun) {

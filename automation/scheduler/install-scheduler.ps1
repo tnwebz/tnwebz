@@ -2,6 +2,8 @@ param(
   [string]$ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 )
 
+$ErrorActionPreference = "Stop"
+
 $TaskName = "TNWebz SEO Autopilot"
 $NodeExe = (Get-Command node -ErrorAction Stop).Source
 $CliPath = Join-Path $ProjectRoot "automation\cli.ts"
@@ -30,14 +32,25 @@ $Settings = New-ScheduledTaskSettingsSet `
 
 $Principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
 
-Register-ScheduledTask `
-  -TaskName $TaskName `
-  -Action $Action `
-  -Trigger @($LogonTrigger, $RepeatTrigger) `
-  -Settings $Settings `
-  -Principal $Principal `
-  -Description "TNWebz SEO Autopilot lightweight due-checker (executes full 72h cycle only when due)." `
-  -Force | Out-Null
+try {
+  Register-ScheduledTask `
+    -TaskName $TaskName `
+    -Action $Action `
+    -Trigger @($LogonTrigger, $RepeatTrigger) `
+    -Settings $Settings `
+    -Principal $Principal `
+    -Description "TNWebz SEO Autopilot lightweight due-checker (executes full 72h cycle only when due)." `
+    -Force `
+    -ErrorAction Stop | Out-Null
 
-Write-Host "Registered scheduled task '$TaskName' for user $env:USERNAME."
-Write-Host "WorkingDirectory: $ProjectRoot"
+  $Verified = Get-ScheduledTask -TaskName $TaskName -ErrorAction Stop
+  if (-not $Verified) {
+    throw "Scheduled task '$TaskName' could not be verified after registration."
+  }
+
+  Write-Host "Registered scheduled task '$TaskName' for user $env:USERNAME."
+  Write-Host "WorkingDirectory: $ProjectRoot"
+} catch {
+  Write-Error "Failed to register scheduled task '$TaskName': $($_.Exception.Message)"
+  exit 1
+}

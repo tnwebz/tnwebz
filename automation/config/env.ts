@@ -54,7 +54,7 @@ export function loadAutopilotConfig(
 
   const appDataDir = getPrivateAppDataDir();
   const dbPath = resolve(get("AUTOPILOT_DB_PATH") || join(appDataDir, "autopilot.db"));
-  const siteUrl = (get("SITE_URL") || "https://tnwebz.com").replace(/\/+$/, "");
+  const siteUrl = (overrides.siteUrl || get("SITE_URL") || "https://tnwebz.com").replace(/\/+$/, "");
 
   let parsedHost = "tnwebz.com";
   try {
@@ -64,7 +64,7 @@ export function loadAutopilotConfig(
   }
 
   return {
-    siteId: parsedHost,
+    siteId: overrides.siteId || parsedHost,
     siteUrl,
     enabled: parseBool(get("AUTOPILOT_ENABLED"), false),
     intervalHours: parseIntBounded(get("AUTOPILOT_INTERVAL_HOURS"), 72, 1, 720),
@@ -121,5 +121,7 @@ export function loadAutopilotConfig(
     gitBranch: get("AUTOPILOT_GIT_BRANCH") || "main",
     windowsNotifications: parseBool(get("AUTOPILOT_WINDOWS_NOTIFICATIONS"), false),
     ...overrides,
+    siteId: overrides.siteId || parsedHost,
+    siteUrl,
   };
 }

@@ -335,8 +335,10 @@ export function getDashboardSummarySnapshot(
     .get(config.siteId) as { finished_at: string } | undefined;
 
   const pageCountRow = db.db
-    .prepare("SELECT COUNT(*) AS cnt FROM page_inventory WHERE site_id = ? AND removed_at IS NULL")
-    .get(config.siteId) as { cnt: number };
+    .prepare(
+      "SELECT COUNT(DISTINCT url) AS cnt FROM page_inventory WHERE site_id = ? AND removed_at IS NULL AND url LIKE ?"
+    )
+    .get(config.siteId, `${config.siteUrl}%`) as { cnt: number };
 
   const issueRows = db.db
     .prepare(
@@ -355,9 +357,17 @@ export function getDashboardSummarySnapshot(
   }
 
   const lastSuccessUtc = lastSuccess?.finished_at ?? null;
-  const nextDueAtUtc = lastSuccessUtc
-    ? addHoursIso(lastSuccessUtc, config.intervalHours)
-    : null;
+  const earliestGroupRow = db.db
+    .prepare(
+      `SELECT next_due_at FROM scheduled_jobs
+       WHERE site_id = ? AND paused = 0 AND next_due_at IS NOT NULL
+       ORDER BY next_due_at ASC LIMIT 1`
+    )
+    .get(config.siteId) as { next_due_at: string } | undefined;
+
+  const nextDueAtUtc =
+    earliestGroupRow?.next_due_at ??
+    (lastSuccessUtc ? addHoursIso(lastSuccessUtc, config.intervalHours) : null);
 
   return {
     siteId: config.siteId,

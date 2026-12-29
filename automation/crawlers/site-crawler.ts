@@ -8,11 +8,50 @@ function sha256(value: string): string {
   return createHash("sha256").update(value).digest("hex").slice(0, 24);
 }
 
+export function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const code = Number.parseInt(hex, 16);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : "";
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      const code = Number.parseInt(dec, 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : "";
+    });
+}
+
+function normalizeComparableText(text: string): string {
+  return decodeHtmlEntities(text)
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2013\u2014]/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeFingerprintText(text: string): string {
+  return normalizeComparableText(text)
+    // Strip volatile ISO timestamps & copyright year drift from fingerprint comparisons
+    .replace(/\b\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\b/g, "<TS>")
+    .replace(/©\s*20\d{2}\b/g, "© <YEAR>");
+}
+
 function stripTags(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
+  return decodeHtmlEntities(
+    html
+      .replace(/<script\b[^>]*?(?<!\/)>[\s\S]*?<\/script\s*>/gi, " ")
+      .replace(
+        /<style\b[^>]*?(?<!\/)>(?:(?!<(?:body|main|section|footer|div)\b)[\s\S])*?<\/style\s*>/gi,
+        " "
+      )
+      .replace(/<[^>]+>/g, " ")
+  )
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -63,9 +102,10 @@ function extractJsonLdInfo(html: string, visibleText: string) {
           if (t === "FAQPage" && Array.isArray((node as Record<string, unknown>).mainEntity)) {
             const entities = (node as Record<string, { name?: string; acceptedAnswer?: { text?: string } }>).mainEntity;
             faqCount += entities.length;
+            const normVisible = normalizeComparableText(visibleText);
             for (const q of entities) {
-              const ans = q?.acceptedAnswer?.text || "";
-              if (!ans || !visibleText.includes(ans.replace(/\s+/g, " ").trim())) {
+              const ans = normalizeComparableText(q?.acceptedAnswer?.text || "");
+              if (!ans || !normVisible.includes(ans)) {
                 faqMismatch = true;
               }
             }
@@ -139,19 +179,30 @@ export async function crawlWebsite(
   }
 
   const queue: { url: string; depth: number }[] = [{ url: `${origin}/`, depth: 0 }];
-  for (const u of sitemapUrls) {
-    if (u !== `${origin}/`) queue.push({ url: u, depth: 99 });
-  }
+  const sitemapPending = new Set<string>(
+    [...sitemapUrls].filter((u) => u !== `${origin}/`)
+  );
 
   const visited = new Set<string>();
   const depthMap = new Map<string, number>([[`${origin}/`, 0]]);
   const pages: CrawledPage[] = [];
   const inboundCount = new Map<string, number>();
 
-  while (queue.length > 0 && pages.length < maxPages) {
+  while ((queue.length > 0 || sitemapPending.size > 0) && pages.length < maxPages) {
+    // Only seed unvisited sitemap URLs after true BFS reachable queue is exhausted
+    if (queue.length === 0 && sitemapPending.size > 0) {
+      for (const u of sitemapPending) {
+        if (!visited.has(u)) {
+          queue.push({ url: u, depth: 99 });
+        }
+      }
+      sitemapPending.clear();
+    }
+
     const batch = queue.splice(0, config.crawlConcurrency).filter((item) => {
       if (visited.has(item.url)) return false;
       visited.add(item.url);
+      sitemapPending.delete(item.url);
       return true;
     });
 
@@ -159,6 +210,7 @@ export async function crawlWebsite(
 
     await Promise.all(
       batch.map(async (item) => {
+        const effectiveItemDepth = depthMap.get(item.url) ?? item.depth;
         const t0 = Date.now();
         let res: Response;
         try {
@@ -229,11 +281,12 @@ export async function crawlWebsite(
           if (norm) {
             outboundSet.add(norm);
             inboundCount.set(norm, (inboundCount.get(norm) || 0) + 1);
-            if (!depthMap.has(norm) || depthMap.get(norm)! > item.depth + 1) {
-              depthMap.set(norm, item.depth + 1);
+            const candidateDepth = effectiveItemDepth < 99 ? effectiveItemDepth + 1 : 99;
+            if (candidateDepth < 99 && (!depthMap.has(norm) || depthMap.get(norm)! > candidateDepth)) {
+              depthMap.set(norm, candidateDepth);
             }
             if (!visited.has(norm) && !queue.some((q) => q.url === norm)) {
-              queue.push({ url: norm, depth: item.depth + 1 });
+              queue.push({ url: norm, depth: candidateDepth });
             }
           }
         }
@@ -256,8 +309,10 @@ export async function crawlWebsite(
           h1Text: h1s[0] || "",
           headingsJson: JSON.stringify(h1s),
           contentLength: mainText.length,
-          contentFingerprint: sha256(mainText),
-          metadataFingerprint: sha256(`${title}|${metaDescription}|${canonicalUrl || ""}|${robotsMeta}`),
+          contentFingerprint: sha256(normalizeFingerprintText(mainText)),
+          metadataFingerprint: sha256(
+            `${normalizeComparableText(title)}|${normalizeComparableText(metaDescription)}|${canonicalUrl || ""}|${robotsMeta}`
+          ),
           linksFingerprint: sha256(outboundLinks.join("|")),
           schemaFingerprint: jsonLd.schemaHash,
           indexable,
@@ -285,9 +340,31 @@ export async function crawlWebsite(
   }
 
   const statusMap = new Map(pages.map((p) => [p.url, p.status]));
+  // Compute shortest BFS clickDepth from homepage across the discovered internal link graph
+  const bfsDepth = new Map<string, number>();
+  const homeUrl = `${origin}/`;
+  if (statusMap.has(homeUrl)) {
+    bfsDepth.set(homeUrl, 0);
+    const bfsQueue: string[] = [homeUrl];
+    const pageByUrl = new Map(pages.map((p) => [p.url, p]));
+    while (bfsQueue.length > 0) {
+      const cur = bfsQueue.shift()!;
+      const curDepth = bfsDepth.get(cur)!;
+      const curPage = pageByUrl.get(cur);
+      if (!curPage) continue;
+      for (const next of curPage.outboundLinks) {
+        if (!bfsDepth.has(next)) {
+          bfsDepth.set(next, curDepth + 1);
+          bfsQueue.push(next);
+        }
+      }
+    }
+  }
+
   for (const p of pages) {
     p.inboundLinks = inboundCount.get(p.url) || 0;
-    p.clickDepth = depthMap.get(p.url) ?? p.clickDepth;
+    const computedDepth = bfsDepth.get(p.url);
+    p.clickDepth = computedDepth !== undefined ? computedDepth : null;
     p.brokenOutboundLinks = p.outboundLinks.filter((t) => {
       const s = statusMap.get(t);
       return s !== undefined && (s === 0 || s >= 400);

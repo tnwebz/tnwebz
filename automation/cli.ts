@@ -259,6 +259,7 @@ async function main(): Promise<void> {
           "automation/tests/git-push.test.ts",
           "automation/tests/google-oauth.test.ts",
           "automation/tests/indexnow.test.ts",
+          "automation/tests/self-correcting.test.ts",
         ],
         { stdio: "inherit" }
       );

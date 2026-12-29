@@ -79,6 +79,27 @@ export function executeControlledGitPush(
     };
   }
 
+  // Conservative limit: maximum 1 automatic production push per 24 hours
+  const cutoff24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const recentPushRow = db.db
+    .prepare(
+      `SELECT COUNT(*) AS cnt FROM git_push_history
+       WHERE site_id = ? AND status = 'PUSHED' AND created_at >= ?`
+    )
+    .get(config.siteId, cutoff24h) as { cnt: number } | undefined;
+
+  if ((recentPushRow?.cnt ?? 0) >= 1) {
+    return {
+      pushed: false,
+      pushId,
+      status: "LIMIT_EXCEEDED",
+      prevHead: null,
+      newCommit: null,
+      changedFiles: [],
+      reason: "24-hour automatic push limit reached (max 1 push per 24 hours).",
+    };
+  }
+
   const remote = config.gitRemote || "origin";
   const branch = config.gitBranch || "main";
   const worktreeDir = path.join(projectRoot, `.autopilot-worktree-tmp-${Date.now()}`);
