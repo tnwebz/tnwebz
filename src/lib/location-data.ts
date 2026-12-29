@@ -46,8 +46,8 @@ export const locations: LocationData[] = [
       { name: "Vandalur", slug: "vandalur" },
     ],
     faqs: [
-      { question: "Do you work with businesses in all parts of Chennai?", answer: "Yes. We serve businesses across Chennai — from the city center to suburbs like Tambaram, Guindy, Avadi, and beyond. We work remotely and in-person depending on the project." },
-      { question: "How much does a website cost for a Chennai business?", answer: "Our website packages start from ₹4,000 for a starter website. The cost depends on the number of pages, features, and complexity. We provide a detailed quote after understanding your requirements." },
+      { question: "Do you work with businesses in all parts of Chennai?", answer: "Yes. We serve businesses across Chennai — from the city center to suburbs like Tambaram, Guindy, Avadi, and OMR. In-person consultation is available by appointment in Chennai and Chengalpattu." },
+      { question: "How much does a website cost for a Chennai business?", answer: "Our website packages start from ₹7,499 (one-time) for a Starter website, ₹14,999 for Professional, and starting from ₹29,999 for Enterprise. The exact scope depends on pages, features, and integrations." },
       { question: "Can you build an e-commerce website for my Chennai store?", answer: "Yes. We build e-commerce websites with product catalogs, shopping carts, and checkout functionality for retail businesses in Chennai." },
       { question: "Do you also develop mobile apps?", answer: "Yes. We develop mobile applications for Android and iOS to help businesses reach customers on their phones." },
     ],
@@ -636,6 +636,37 @@ export const locations: LocationData[] = [
     faqs: [
       { question: "Does TNWebz build React and Next.js web applications for companies in Siruseri?", answer: "Yes. We specialize in Next.js, React, TypeScript, and modern cloud-backed web applications for startups and businesses along Siruseri and OMR." },
       { question: "Can you help improve SEO and speed for an existing OMR business website?", answer: "Yes. Through our website redesign and maintenance services, we audit and rebuild slow or hard-to-index sites for better performance and search visibility." },
+    ],
+  },
+  {
+    slug: "omr",
+    cityName: "OMR, Chennai",
+    title: "Website & App Development in OMR, Chennai",
+    metaDescription:
+      "Website development, mobile app development, e-commerce, and custom software solutions for startups, IT companies, and businesses along OMR (Old Mahabalipuram Road), Chennai.",
+    h1: "Website and App Development Services in OMR, Chennai",
+    introduction:
+      "Old Mahabalipuram Road (OMR) is Chennai's premier IT, SaaS, and startup corridor stretching from Perungudi and Thoraipakkam through Sholinganallur and Navalur. Businesses along OMR compete in digital-first markets where website speed, technical SEO, product clarity, and custom software automation directly shape customer acquisition.",
+    servicesIntro:
+      "TNWebz supports startups, IT service providers, SaaS teams, professional services, and retail brands along OMR with fast Next.js websites, e-commerce platforms, web applications, mobile apps, and custom internal software.",
+    businessTypes: [
+      { type: "Startups & SaaS Companies", description: "Fast product marketing websites, feature landing pages, and browser-based web applications built for growth and discoverability." },
+      { type: "IT & Professional Service Firms", description: "Credible corporate websites with clear service architecture, structured lead forms, and technical SEO foundations." },
+      { type: "E-commerce & D2C Brands", description: "Mobile-first online stores with catalog management, shopping carts, payment integrations, and order workflows." },
+      { type: "Workflow & Business Automation", description: "Custom billing tools, internal dashboards, and operational software tailored to growing teams." },
+    ],
+    whyWebsite:
+      "Prospects along OMR research vendors thoroughly across search engines and AI-assisted tools before starting a conversation. A fast, server-rendered website with clear service details, transparent package pricing starting from ₹7,499, and structured internal links builds trust and converts qualified enquiries.",
+    nearbyAreas: [
+      { name: "Chennai", slug: "chennai" },
+      { name: "Siruseri", slug: "siruseri" },
+      { name: "Kelambakkam", slug: "kelambakkam" },
+      { name: "Guindy", slug: "guindy" },
+    ],
+    faqs: [
+      { question: "Which parts of OMR does TNWebz serve?", answer: "We work with businesses across Old Mahabalipuram Road including Perungudi, Thoraipakkam, Sholinganallur, Karapakkam, Navalur, Padur, and nearby Siruseri and Kelambakkam." },
+      { question: "Do you build custom web apps and automation software for OMR startups?", answer: "Yes. We build React and Next.js web applications, mobile apps, and custom software workflows for startups, SaaS teams, and service businesses along OMR." },
+      { question: "What are TNWebz website package prices?", answer: "Our published one-time website packages are Starter at ₹7,499, Professional at ₹14,999, and Enterprise starting from ₹29,999. Custom apps and software are quoted based on scope." },
     ],
   },
 ];

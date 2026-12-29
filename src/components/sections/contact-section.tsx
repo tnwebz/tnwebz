@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SITE_CONFIG } from "@/lib/seo-config";
+import { trackConversionEvent } from "@/lib/analytics";
 
 interface ProjectEnquiry {
   name: string;
@@ -101,6 +102,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSubmit?.(formData);
+    trackConversionEvent("project_enquiry_click", {
+      enquiry_channel: "whatsapp_form",
+    });
 
     const message =
       `*NEW CONTACT INQUIRY via TNWebz Website*\n\n` +

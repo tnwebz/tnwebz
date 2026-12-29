@@ -63,15 +63,17 @@ export function generateServiceSchema(service: {
     url: service.url,
     provider: {
       "@type": "ProfessionalService",
+      "@id": `${SITE_CONFIG.url}/#business`,
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.url,
       telephone: SITE_CONFIG.phone,
       email: SITE_CONFIG.email,
     },
-    areaServed: {
-      "@type": "State",
-      name: "Tamil Nadu",
-    },
+    areaServed: [
+      { "@type": "City", name: "Chengalpattu" },
+      { "@type": "City", name: "Chennai" },
+      { "@type": "State", name: "Tamil Nadu" },
+    ],
   };
 }
 
@@ -86,6 +88,7 @@ export function generateLocalServiceSchema(location: {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `${SITE_CONFIG.url}/#business`,
     name: SITE_CONFIG.name,
     url: `${SITE_CONFIG.url}/locations/${location.slug}`,
     telephone: SITE_CONFIG.phone,
@@ -122,6 +125,7 @@ export function generateCreativeWorkSchema(project: {
   url: string;
   projectUrl: string;
   image: string;
+  genre?: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -130,8 +134,10 @@ export function generateCreativeWorkSchema(project: {
     description: project.description,
     url: project.url,
     image: project.image,
+    ...(project.genre ? { genre: project.genre } : {}),
     creator: {
       "@type": "Organization",
+      "@id": `${SITE_CONFIG.url}/#organization`,
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.url,
     },

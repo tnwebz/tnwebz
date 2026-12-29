@@ -16,16 +16,25 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import Link from "next/link";
 import { useAdmin } from "@/lib/AdminContext";
+import { trackConversionEvent } from "@/lib/analytics";
 import { db } from "@/lib/firebase";
 import { doc, setDoc, onSnapshot } from "firebase/firestore";
+
+import {
+  STARTER_PRICE,
+  PROFESSIONAL_PRICE,
+  ENTERPRISE_PRICE,
+  type PricingTier,
+} from "@/lib/pricing-config";
 
 const defaultPlans = [
   {
     name: "Starter",
     description:
       "Perfect for small businesses and personal brands looking to establish their online presence.",
-    price: 3999,
+    price: STARTER_PRICE,
     yearlyPrice: 2999,
     buttonText: "Get Started",
     buttonVariant: "outline" as const,
@@ -45,7 +54,7 @@ const defaultPlans = [
     name: "Professional",
     description:
       "Ideal for growing businesses that need a polished and feature-rich website.",
-    price: 14999,
+    price: PROFESSIONAL_PRICE,
     yearlyPrice: 11999,
     buttonText: "Get Started",
     buttonVariant: "default" as const,
@@ -66,7 +75,7 @@ const defaultPlans = [
     name: "Enterprise",
     description:
       "Advanced solution with industrial-grade architecture for large-scale applications Starts From.",
-    price: 29999,
+    price: ENTERPRISE_PRICE,
     yearlyPrice: 23999,
     buttonText: "Get Started",
     buttonVariant: "outline" as const,
@@ -140,9 +149,20 @@ const PricingSwitch = ({ onSwitch }: { onSwitch: (value: string) => void }) => {
   );
 };
 
-export function PricingSection() {
+export function PricingSection({
+  initialTiers,
+}: {
+  initialTiers?: readonly PricingTier[];
+} = {}) {
   const { isAdmin } = useAdmin();
-  const [plans, setPlans] = useState(defaultPlans);
+  const [plans, setPlans] = useState(() =>
+    defaultPlans.map((plan) => {
+      const matched = initialTiers?.find((t) => t.name === plan.name);
+      return matched
+        ? { ...plan, price: matched.price, yearlyPrice: matched.yearlyPrice }
+        : plan;
+    })
+  );
   const [isYearly, setIsYearly] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState("Professional");
   const pricingRef = useRef<HTMLDivElement>(null);
@@ -397,8 +417,14 @@ export function PricingSection() {
               </CardHeader>
 
               <CardContent className="pt-0">
-                <a
-                  href="#contact"
+                <Link
+                  href="/#contact"
+                  onClick={() =>
+                    trackConversionEvent("pricing_package_select", {
+                      package_name: plan.name,
+                      billing_mode: isYearly ? "maintenance" : "one_time",
+                    })
+                  }
                   className={`w-full mb-6 p-4 text-xl font-medium rounded-xl cursor-pointer transition-all duration-300 block text-center ${
                     selectedPlan === plan.name
                       ? "bg-zinc-900 shadow-lg shadow-zinc-900/20 border border-zinc-800 text-white hover:bg-zinc-800"
@@ -406,7 +432,7 @@ export function PricingSection() {
                   }`}
                 >
                   {plan.buttonText}
-                </a>
+                </Link>
                 <ul className="space-y-2 font-semibold py-5">
                   {plan.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-center">
@@ -494,7 +520,7 @@ export function PricingSection() {
                     value={editPrice}
                     onChange={(e) => setEditPrice(Number(e.target.value))}
                     className="w-full px-4 py-2.5 rounded-xl border border-zinc-300 focus:outline-none focus:ring-2 focus:ring-red-500 font-semibold text-lg"
-                    placeholder="e.g. 3999"
+                    placeholder="e.g. 7499"
                   />
                 </div>
 

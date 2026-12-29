@@ -85,7 +85,12 @@ export const services: ServiceData[] = [
       {
         question: "Do you provide hosting and domain registration?",
         answer:
-          "Yes. Our website development packages include domain registration and hosting setup. We help you get everything configured so your website is ready to go live.",
+          "Yes. Domain and hosting renewals are covered for life under TNWebz packages offering these benefits.",
+      },
+      {
+        question: "Is source code handover included with website development?",
+        answer:
+          "Source code handover is included in the Professional (₹14,999) and Enterprise (starting from ₹29,999) packages only, not in the Starter (₹7,499) package.",
       },
       {
         question: "Will my website be mobile-friendly?",
@@ -126,7 +131,7 @@ export const services: ServiceData[] = [
     slug: "business-website-development",
     name: "Business Website Development",
     shortName: "Business Websites",
-    title: "Business Website Development in Chennai",
+    title: "Business Website Development in Chengalpattu and Chennai",
     metaDescription:
       "Get a professional business website built by TNWebz in Chennai. We create websites designed to attract customers, build credibility, and grow your business online.",
     h1: "Website Development for Your Business",
@@ -177,7 +182,7 @@ export const services: ServiceData[] = [
       {
         question: "How much does a business website cost?",
         answer:
-          "Our business website packages start from ₹4,000 for a starter website. The exact cost depends on the number of pages, features, and complexity. We provide a detailed quote after understanding your requirements.",
+          "Our business website packages start from ₹7,499 (one-time) for a Starter website, ₹14,999 for Professional, and starting from ₹29,999 for Enterprise. The exact cost depends on pages, features, and complexity.",
       },
       {
         question: "I already have a website. Can you improve it?",
@@ -193,6 +198,11 @@ export const services: ServiceData[] = [
         question: "Can you add a contact form and WhatsApp button?",
         answer:
           "Yes. We integrate contact forms, WhatsApp chat buttons, phone links, and email links so your customers can reach you easily.",
+      },
+      {
+        question: "Are in-person consultations available in Chengalpattu or Chennai?",
+        answer:
+          "Yes. In-person consultation is available by appointment in Chengalpattu and Chennai, and remote consultations are available in both English and Tamil.",
       },
     ],
     relatedServices: [
@@ -217,7 +227,7 @@ export const services: ServiceData[] = [
     slug: "ecommerce-development",
     name: "E-commerce Website Development",
     shortName: "E-commerce",
-    title: "E-commerce Website Development in Chennai",
+    title: "E-commerce Website Development in Chengalpattu and Chennai",
     metaDescription:
       "Build your online store with TNWebz in Chennai. We develop e-commerce websites with product catalogs, shopping carts, and secure checkout for businesses ready to sell online.",
     h1: "E-commerce Website Development",
@@ -279,12 +289,22 @@ export const services: ServiceData[] = [
         answer:
           "Depending on the solution, we can set up a product management system that lets you add, edit, and remove products without developer assistance.",
       },
+      {
+        question: "What determines the cost of an e-commerce website?",
+        answer:
+          "E-commerce pricing depends on catalogue size, product variants, payment gateway setup, shipping logic, inventory workflows and admin features. We prepare a custom quotation after scoping your store.",
+      },
+      {
+        question: "Can e-commerce orders connect to inventory tracking?",
+        answer:
+          "Yes. Stock updates and order tracking workflows can be scoped together as part of your e-commerce build or custom backend.",
+      },
     ],
     relatedServices: [
       "website-development",
-      "business-website-development",
       "web-application-development",
-      "website-maintenance",
+      "mobile-app-development",
+      "custom-software-development",
     ],
     primaryKeywords: [
       "ecommerce website development",
@@ -301,7 +321,7 @@ export const services: ServiceData[] = [
     slug: "web-application-development",
     name: "Web Application Development",
     shortName: "Web Apps",
-    title: "Web Application Development in Chennai",
+    title: "Web Application Development in Chengalpattu and Chennai",
     metaDescription:
       "Custom web application development by TNWebz in Chennai. We build interactive web apps, dashboards, portals, and business tools using modern technologies.",
     h1: "Custom Web Application Development",
@@ -370,12 +390,21 @@ export const services: ServiceData[] = [
         answer:
           "Yes. We build web applications that can integrate with external APIs, payment gateways, messaging services, and other business tools.",
       },
+      {
+        question: "Can web applications include login and role-based access?",
+        answer:
+          "Yes. User authentication and role-based permissions can be built so staff, managers and customers see only the records and actions assigned to them.",
+      },
+      {
+        question: "How are custom web applications priced?",
+        answer:
+          "Web application development is quoted per project based on user roles, database structure, API integrations, dashboards and workflow complexity.",
+      },
     ],
     relatedServices: [
-      "website-development",
+      "custom-software-development",
       "mobile-app-development",
-      "ecommerce-development",
-      "website-maintenance",
+      "website-development",
     ],
     primaryKeywords: [
       "web application development",
@@ -454,10 +483,20 @@ export const services: ServiceData[] = [
         answer:
           "Yes. We can build your mobile app to share data with your website through APIs, so both platforms stay in sync.",
       },
+      {
+        question: "How does app store publishing and post-launch maintenance work?",
+        answer:
+          "After device testing, we assist with submitting builds to Google Play and the Apple App Store using your developer accounts. Ongoing maintenance covers OS updates, bug fixes and store requirement changes.",
+      },
+      {
+        question: "Can mobile apps support notifications and offline screens?",
+        answer:
+          "Push notifications and selected offline-friendly views can be scoped depending on your platform, backend architecture and project requirements.",
+      },
     ],
     relatedServices: [
       "web-application-development",
-      "website-development",
+      "custom-software-development",
       "ecommerce-development",
     ],
     primaryKeywords: [
@@ -477,7 +516,7 @@ export const services: ServiceData[] = [
     slug: "website-redesign",
     name: "Website Redesign",
     shortName: "Redesign",
-    title: "Website Redesign Services in Chennai",
+    title: "Website Redesign Services in Chengalpattu and Chennai",
     metaDescription:
       "Redesign your existing website with TNWebz in Chennai. We modernize outdated websites with fresh designs, faster performance, and better user experience without losing your existing content.",
     h1: "Website Redesign & Modernization",
@@ -539,6 +578,16 @@ export const services: ServiceData[] = [
         answer:
           "A typical redesign takes 2 to 4 weeks, depending on the size of the existing site and the scope of changes. We provide a timeline during the planning phase.",
       },
+      {
+        question: "How do you protect existing URLs during a redesign?",
+        answer:
+          "We audit important pages before launch, preserve working URLs wherever practical and plan redirects for changed slugs so visitors and search engines reach the right content.",
+      },
+      {
+        question: "What factors determine website redesign cost?",
+        answer:
+          "Pricing depends on how many pages are rebuilt, content restructuring needs, responsive UI changes, SEO migration and any new integrations or features.",
+      },
     ],
     relatedServices: [
       "website-development",
@@ -589,8 +638,10 @@ export const services: ServiceData[] = [
       { question: "Should we use existing software or build a custom tool?", answer: "Try your most important workflow in an existing product first. Custom development is worth discussing when essential rules, handoffs or integrations still require substantial manual work." },
       { question: "What determines the cost and timeline?", answer: "The number of user roles, exceptions, integrations and records to migrate all affect the estimate. Share one sample workflow and the features you need at launch so TNWebz can scope the work." },
       { question: "Can we keep using our current systems?", answer: "Often an integration or file import can connect the new workflow to an existing system. Share which tools you use and what import, export or API access they support." },
+      { question: "Can billing software integrate with inventory or support tablets and thermal printers?", answer: "Billing and inventory integration can be scoped together in custom software. Offline billing and thermal printer hardware compatibility depend on project requirements and are confirmed during scoping." },
+      { question: "Is source code handover available for custom software?", answer: "Source code handover is included in Professional and Enterprise packages and scoped explicitly in custom software agreements before build begins." },
     ],
-    relatedServices: ["web-application-development", "mobile-app-development"],
+    relatedServices: ["web-application-development", "mobile-app-development", "ecommerce-development"],
     primaryKeywords: ["custom software development", "business workflow software"],
     secondaryKeywords: ["custom software Chengalpattu", "custom software Chennai"],
   },
@@ -598,7 +649,7 @@ export const services: ServiceData[] = [
     slug: "website-maintenance",
     name: "Website Maintenance",
     shortName: "Maintenance",
-    title: "Website Maintenance & Support Services in Chennai",
+    title: "Website Maintenance & Support in Chengalpattu and Chennai",
     metaDescription:
       "Reliable website maintenance and support by TNWebz in Chennai. We keep your website updated, secure, and performing well with regular maintenance, content updates, and technical support.",
     h1: "Website Maintenance & Ongoing Support",
@@ -658,13 +709,23 @@ export const services: ServiceData[] = [
       {
         question: "How often do you perform maintenance?",
         answer:
-          "The frequency depends on your plan and website needs. Typically, we perform checks and updates on a weekly or monthly basis, with immediate response for urgent issues.",
+          "Maintenance frequency depends on your agreed plan and website needs, such as scheduled updates or on-demand technical support.",
+      },
+      {
+        question: "Are backups and security updates part of maintenance?",
+        answer:
+          "Dependency updates, security checks, content edits and backup arrangements are agreed according to your hosting setup and selected maintenance scope.",
+      },
+      {
+        question: "How is website maintenance priced?",
+        answer:
+          "Maintenance pricing depends on site complexity, update frequency and technical support needs. Share your current site URL for an accurate quotation.",
       },
     ],
     relatedServices: [
       "website-development",
       "website-redesign",
-      "business-website-development",
+      "ecommerce-development",
     ],
     primaryKeywords: [
       "website maintenance",

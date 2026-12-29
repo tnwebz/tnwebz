@@ -10,6 +10,8 @@ export interface ClientProject {
   screenshots: { src: string; alt: string; ratio: number }[];
   isCustom?: boolean;
   category?: string;
+  industry?: string;
+  serviceSlugs?: string[];
   createdAt?: number;
 }
 
@@ -17,6 +19,9 @@ export const clients: ClientProject[] = [
   {
     id: "photo-studio",
     title: "Sathya Photography Studio",
+    industry: "Photography",
+    category: "Website Development",
+    serviceSlugs: ["website-development"],
     description:
       "A photography portfolio that brings studio galleries and booking information together.",
     websiteName: "Sathya Photography Studio",
@@ -31,6 +36,9 @@ export const clients: ClientProject[] = [
   {
     id: "gprs-photography",
     title: "GPRS PHOTOGRAPHIC STUDIO",
+    industry: "Photography & Cinematography",
+    category: "Website Development",
+    serviceSlugs: ["website-development"],
     description:
       "A premier photography & cinematography studio specializing in candid wedding stories, portraits, and cinematic films.",
     websiteName: "GPRS PHOTOGRAPHIC STUDIO",
@@ -45,6 +53,9 @@ export const clients: ClientProject[] = [
   {
     id: "dino-gym",
     title: "Dino Gym — Fitness Website",
+    industry: "Fitness & Gym",
+    category: "Website Development",
+    serviceSlugs: ["website-development", "business-website-development"],
     description:
       "A fitness website that connects prospective members to training information and an enquiry form.",
     websiteName: "Dino Gym",
@@ -62,6 +73,9 @@ export const clients: ClientProject[] = [
   {
     id: "subha-modeling-studio",
     title: "Subha Modeling Studio",
+    industry: "Fashion & Modeling",
+    category: "Business Website Development",
+    serviceSlugs: ["business-website-development"],
     description:
       "A premier fashion & modeling studio portfolio showcasing creative talent, editorial shoots, and professional management.",
     websiteName: "Subha Modeling Studio",
@@ -76,6 +90,9 @@ export const clients: ClientProject[] = [
   {
     id: "armburst-gym",
     title: "ARMBURST Gym — Fitness Center",
+    industry: "Fitness & Gym",
+    category: "Business Website Development",
+    serviceSlugs: ["business-website-development"],
     description:
       "A fitness centre website presenting training programmes, facilities and membership enquiries.",
     websiteName: "ARMBURST Gym",
@@ -90,10 +107,13 @@ export const clients: ClientProject[] = [
   {
     id: "dry-fruits-nuts",
     title: "Dry Fruits & Nuts — E-Commerce",
+    industry: "Food & Retail",
+    category: "E-commerce Development",
+    serviceSlugs: ["ecommerce-development"],
     description:
       "An online dry-fruit shop with a product catalogue, product detail pages and checkout.",
     websiteName: "Dry Fruits & Nuts",
-    websiteUrl: "https://nuts-green.vercel.app/checkout.html",
+    websiteUrl: "https://nuts-green.vercel.app/",
     websiteDescription:
       "Artisan dry-fruit marketplace with curated product displays, nutritional info cards, and a frictionless checkout experience.",
     image: "/n (1).png",
@@ -108,6 +128,9 @@ export const clients: ClientProject[] = [
   {
     id: "lights-up-candles",
     title: "Light's Up Candles",
+    industry: "Home Decor & Retail",
+    category: "E-commerce Development",
+    serviceSlugs: ["ecommerce-development"],
     description:
       "An elegant handcrafted candle shop featuring artisan scented candles, custom gift sets, and serene lifestyle collections.",
     websiteName: "Light's Up Candles",

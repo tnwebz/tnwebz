@@ -17,6 +17,7 @@ export const SITE_CONFIG = {
 
 export const ALL_SERVICE_AREAS = [
   "Chennai",
+  "OMR",
   "Tambaram",
   "Tambaram West",
   "Tambaram Sanatorium",

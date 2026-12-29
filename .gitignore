@@ -68,3 +68,20 @@ Thumbs.db
 
 # IDE & Tooling metadata
 .gemini
+
+# TNWebz SEO Autopilot private reports, logs, DBs, credentials & env
+reports/autopilot/
+reports/screenshots/
+.env.autopilot
+!.env.autopilot.example
+*service-account*.json
+*firebase-adminsdk*.json
+credentials/*.json
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backups/
+.autopilot-worktree-tmp/
+autopilot.lock*

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ProjectFaqs } from "@/components/sections/project-faqs";
 import { ArrowRight } from "lucide-react";
+import { PRICING_TIERS, formatINR, type PricingTier } from "@/lib/pricing-config";
 
 export interface LocationPageData {
   cityName: string;
@@ -17,7 +18,19 @@ export interface LocationPageData {
   faqs: { question: string; answer: string }[];
 }
 
-export function LocationPageContent({ data }: { data: LocationPageData }) {
+export function LocationPageContent({
+  data,
+  pricingTiers = PRICING_TIERS,
+}: {
+  data: LocationPageData;
+  pricingTiers?: readonly PricingTier[];
+}) {
+  const starter = formatINR((pricingTiers[0] ?? PRICING_TIERS[0]).price);
+  const pro = formatINR((pricingTiers[1] ?? PRICING_TIERS[1]).price);
+  const ent = formatINR((pricingTiers[2] ?? PRICING_TIERS[2]).price);
+  const waText = encodeURIComponent(
+    `Hi TNWebz, I would like to discuss a website or software project for ${data.cityName}.`
+  );
   return (
     <main className="min-h-screen bg-[#f5f5f3]">
       {/* Breadcrumb */}
@@ -69,7 +82,7 @@ export function LocationPageContent({ data }: { data: LocationPageData }) {
         {/* CTA */}
         <div className="mt-8">
           <a
-            href="https://wa.me/918608113558"
+            href={`https://wa.me/918608113558?text=${waText}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 rounded-full bg-zinc-950 px-7 py-4 text-sm font-semibold uppercase tracking-widest text-white transition-all duration-300 hover:bg-zinc-800 hover:shadow-[0_10px_30px_rgba(0,0,0,0.15)]"
@@ -281,6 +294,30 @@ export function LocationPageContent({ data }: { data: LocationPageData }) {
               {service.name}
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* Pricing & Consultation Strip */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 border-t border-zinc-200/60">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="rounded-2xl border border-zinc-200 bg-white p-6">
+            <h2 className="text-lg font-medium text-zinc-900 mb-2">
+              Published Website Packages
+            </h2>
+            <p className="text-sm text-zinc-600 leading-relaxed">
+              Starter {starter} one-time &middot; Professional {pro} one-time &middot; Enterprise starting from {ent}. Source code handover is included in Professional and Enterprise packages. Apps and custom software are quoted per project scope.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-zinc-200 bg-white p-6">
+            <h2 className="text-lg font-medium text-zinc-900 mb-2">
+              Consultations for {data.cityName}
+            </h2>
+            <p className="text-sm text-zinc-600 leading-relaxed">
+              Remote consultations are available in English and Tamil. In-person consultation is available by appointment in Chengalpattu and Chennai.{" "}
+              <Link href="/portfolio" className="font-medium text-zinc-900 underline underline-offset-4">View our portfolio</Link> or{" "}
+              <Link href="/faq" className="font-medium text-zinc-900 underline underline-offset-4">read project FAQs</Link>.
+            </p>
+          </div>
         </div>
       </section>
 

@@ -5,6 +5,8 @@ import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   Plus,
   Trash2,
   Edit2,
@@ -40,6 +42,21 @@ export function WorksSection() {
 
   // Projects list: merged static defaults + custom admin projects
   const [customProjects, setCustomProjects] = useState<ClientProject[]>([]);
+  const [hiddenDefaultIds, setHiddenDefaultIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("tnwebz_hidden_projects");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          queueMicrotask(() => setHiddenDefaultIds(parsed));
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   // Modal & Toast states
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -56,7 +73,11 @@ export function WorksSection() {
   }, []);
 
   const customIds = new Set(customProjects.map(project => project.id));
-  const allProjects = [...customProjects, ...defaultClients.filter(project => !customIds.has(project.id))];
+  const hiddenSet = new Set(hiddenDefaultIds);
+  const allProjects = [
+    ...customProjects,
+    ...defaultClients.filter(project => !customIds.has(project.id) && !hiddenSet.has(project.id)),
+  ];
 
   // Toast auto-dismiss
   useEffect(() => {
@@ -107,7 +128,13 @@ export function WorksSection() {
 
     setDeletingId(project.id);
     try {
-      await deleteCustomProject(project.id);
+      if (project.isCustom) {
+        await deleteCustomProject(project.id);
+      } else {
+        const nextHidden = Array.from(new Set([...hiddenDefaultIds, project.id]));
+        setHiddenDefaultIds(nextHidden);
+        localStorage.setItem("tnwebz_hidden_projects", JSON.stringify(nextHidden));
+      }
       setToastMsg({
         message: `Project "${project.websiteName || project.title}" deleted.`,
         id: Date.now(),
@@ -125,6 +152,24 @@ export function WorksSection() {
       message: `Project "${project.websiteName}" saved successfully!`,
       id: Date.now(),
     });
+  };
+
+  const wheelLockRef = React.useRef(false);
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (!carouselApi || wheelLockRef.current) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 20) {
+      e.preventDefault();
+      wheelLockRef.current = true;
+      if (e.deltaX > 0) {
+        carouselApi.scrollNext();
+      } else {
+        carouselApi.scrollPrev();
+      }
+      setTimeout(() => {
+        wheelLockRef.current = false;
+      }, 350);
+    }
   };
 
   return (
@@ -171,26 +216,29 @@ export function WorksSection() {
               </Button>
             )}
 
-            <div className="hidden md:flex gap-2">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-medium text-zinc-500 mr-1 md:hidden">
+                Swipe to explore
+              </span>
               <Button
                 size="icon"
-                variant="ghost"
+                variant="outline"
                 onClick={() => carouselApi?.scrollPrev()}
                 disabled={!canScrollPrev}
-                className="disabled:pointer-events-auto"
+                className="rounded-full border-zinc-300 bg-white/80 hover:bg-white disabled:opacity-35"
                 aria-label="Previous Project"
               >
-                <ArrowLeft className="size-5" />
+                <ArrowLeft className="size-4" />
               </Button>
               <Button
                 size="icon"
-                variant="ghost"
+                variant="outline"
                 onClick={() => carouselApi?.scrollNext()}
                 disabled={!canScrollNext}
-                className="disabled:pointer-events-auto"
+                className="rounded-full border-zinc-300 bg-white/80 hover:bg-white disabled:opacity-35"
                 aria-label="Next Project"
               >
-                <ArrowRight className="size-5" />
+                <ArrowRight className="size-4" />
               </Button>
             </div>
           </div>
@@ -198,19 +246,18 @@ export function WorksSection() {
       </div>
 
       {/* Carousel */}
-      <div className="w-full pl-4 sm:pl-8 lg:pl-14">
+      <div
+        onWheel={handleWheel}
+        className="relative w-full pl-4 sm:pl-8 lg:pl-14"
+      >
         <Carousel
           setApi={setCarouselApi}
           opts={{
             align: "start",
-            breakpoints: {
-              "(max-width: 768px)": {
-                dragFree: true,
-              },
-            },
+            containScroll: "trimSnaps",
           }}
         >
-          <CarouselContent className="-ml-4 sm:-ml-6">
+          <CarouselContent className="-ml-4 sm:-ml-6 cursor-grab active:cursor-grabbing select-none">
             {/* 1. Admin "Add New Box" Card right at the start if Admin */}
             {isAdmin && (
               <CarouselItem className="max-w-[320px] pl-4 sm:pl-6 lg:max-w-[360px]">
@@ -244,11 +291,13 @@ export function WorksSection() {
                 <div className="relative group rounded-xl h-full">
                   <Link
                     href={`/work/${client.id}`}
+                    draggable={false}
                     className="block rounded-xl h-full cursor-pointer"
                   >
                     <div className="relative h-full min-h-[27rem] max-w-full overflow-hidden rounded-xl md:aspect-[5/4] lg:aspect-[16/9] shadow-sm">
                       <Image
                         fill
+                        draggable={false}
                         sizes="(max-width: 768px) 300px, 360px"
                         unoptimized={!client.image.startsWith("/") || client.image.startsWith("//")}
                         src={client.image}
@@ -295,17 +344,15 @@ export function WorksSection() {
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
-                      {client.isCustom && (
-                        <button
-                          onClick={(e) => handleDeleteProject(e, client)}
-                          disabled={deletingId === client.id}
-                          className="p-2 rounded-full bg-red-600/90 hover:bg-red-700 text-white shadow-md transition-all hover:scale-105"
-                          title="Delete Project"
-                          aria-label="Delete Project"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      )}
+                      <button
+                        onClick={(e) => handleDeleteProject(e, client)}
+                        disabled={deletingId === client.id}
+                        className="p-2 rounded-full bg-red-600/90 hover:bg-red-700 text-white shadow-md transition-all hover:scale-105"
+                        title="Delete Project"
+                        aria-label="Delete Project"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   )}
                 </div>
@@ -314,20 +361,47 @@ export function WorksSection() {
           </CarouselContent>
         </Carousel>
 
-        {/* Dot indicators */}
-        <div className="mt-8 flex justify-center gap-2">
-          {Array.from({ length: allProjects.length + (isAdmin ? 1 : 0) }).map(
-            (_, index) => (
-              <button
-                key={index}
-                className={`h-2 w-2 rounded-full transition-colors ${
-                  currentSlide === index ? "bg-zinc-900" : "bg-zinc-300"
-                }`}
-                onClick={() => carouselApi?.scrollTo(index)}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            )
-          )}
+        {/* Side Swipe Buttons */}
+        {canScrollPrev && (
+          <button
+            type="button"
+            onClick={() => carouselApi?.scrollPrev()}
+            aria-label="Swipe to previous projects"
+            className="hidden md:flex items-center justify-center absolute left-3 lg:left-6 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-white/90 hover:bg-white text-zinc-900 shadow-lg border border-zinc-200/80 backdrop-blur-sm transition-all hover:scale-105 cursor-pointer"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+        )}
+        {canScrollNext && (
+          <button
+            type="button"
+            onClick={() => carouselApi?.scrollNext()}
+            aria-label="Swipe to next projects"
+            className="hidden md:flex items-center justify-center absolute right-3 lg:right-6 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full bg-white/90 hover:bg-white text-zinc-900 shadow-lg border border-zinc-200/80 backdrop-blur-sm transition-all hover:scale-105 cursor-pointer"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        )}
+
+        {/* Dot indicators + swipe hint */}
+        <div className="mt-8 flex flex-col items-center gap-3 pr-4 sm:pr-8 lg:pr-14">
+          <div className="flex justify-center gap-2">
+            {Array.from({ length: allProjects.length + (isAdmin ? 1 : 0) }).map(
+              (_, index) => (
+                <button
+                  key={index}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    currentSlide === index ? "w-6 bg-zinc-900" : "w-2 bg-zinc-300 hover:bg-zinc-400"
+                  }`}
+                  onClick={() => carouselApi?.scrollTo(index)}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              )
+            )}
+          </div>
+          <p className="text-xs text-zinc-500">
+            Drag, swipe, or use arrows to see more projects
+          </p>
         </div>
       </div>
 

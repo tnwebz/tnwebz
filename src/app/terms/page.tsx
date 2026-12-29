@@ -219,7 +219,7 @@ export default function TermsPage() {
                 <li><strong className="text-zinc-800">Advance Payments:</strong> Mobilize dedicated development time, preliminary research, wireframing, and schedule allocation.</li>
                 <li><strong className="text-zinc-800">Milestone Payments:</strong> For larger projects, payments may be staggered according to key developmental milestones.</li>
                 <li><strong className="text-zinc-800">Delayed Payments:</strong> Invoices are due upon receipt or within the timeline stated on the invoice. If payment is overdue, TNWebz reserves the right to pause ongoing development and withhold staging/production deployment until outstanding balances are resolved.</li>
-                <li><strong className="text-zinc-800">Final Handover:</strong> Full and final balance settlement is required prior to deployment to the live server, domain connection, or release of final source code files.</li>
+                <li><strong className="text-zinc-800">Final Handover:</strong> Full and final balance settlement is required prior to deployment to the live server, domain connection, or (for packages that include it — Professional and Enterprise) release of final source code files.</li>
               </ul>
             </div>
           </div>
@@ -236,7 +236,7 @@ export default function TermsPage() {
               </p>
               <ul className="list-disc pl-5 space-y-2">
                 <li><strong className="text-zinc-800">Client Materials:</strong> All text, branding, trademarks, and media supplied by the Client remain the exclusive property of the Client.</li>
-                <li><strong className="text-zinc-800">Transfer of Deliverables:</strong> Upon 100% full and final payment of all agreed fees, TNWebz grants and transfers to the Client all ownership rights to the final bespoke front-end code, assets, and design created specifically for the project.</li>
+                <li><strong className="text-zinc-800">Transfer of Deliverables:</strong> Upon 100% full and final payment of all agreed fees, TNWebz grants the Client rights to the final deliverables included in their selected package. Source code handover is included only in the Professional and Enterprise packages.</li>
                 <li><strong className="text-zinc-800">Third-Party &amp; Open Source:</strong> Ownership transfer does not apply to third-party software, open-source libraries (e.g., React, Next.js, Tailwind CSS), plugins, or pre-existing base utility code, which remain subject to their respective open-source or proprietary licenses.</li>
                 <li><strong className="text-zinc-800">Portfolio Display:</strong> Unless a formal Non-Disclosure Agreement (NDA) is executed prior to commencement, TNWebz reserves the right to showcase the completed website, screenshots, and a link to the project in our professional portfolio and promotional materials.</li>
               </ul>

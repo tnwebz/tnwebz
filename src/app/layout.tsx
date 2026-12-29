@@ -5,6 +5,7 @@ import { Navbar } from "@/components/ui/navbar";
 import Footer from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import { AdminProvider } from "@/lib/AdminContext";
+import { Ga4Scripts } from "@/components/analytics/ga4-scripts";
 
 const geistSans = localFont({
   src: "../../public/fonts-geist-latin.woff2",
@@ -78,14 +79,15 @@ export default function RootLayout({
   return (
     <html
       lang="en-IN"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased overflow-x-clip overscroll-x-none`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col overflow-x-clip overscroll-x-none">
         <AdminProvider>
           <Navbar />
           {children}
           <Footer />
           <FloatingWhatsApp />
+          <Ga4Scripts />
         </AdminProvider>
       </body>
     </html>

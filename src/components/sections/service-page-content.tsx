@@ -2,15 +2,26 @@
 
 import Link from "next/link";
 import { ProjectFaqs } from "@/components/sections/project-faqs";
+import { RelatedProjects } from "@/components/sections/related-projects";
+import { PricingComparison } from "@/components/sections/pricing-comparison";
+import {
+  WebsiteVsAppComparison,
+  BusinessVsEcommerceComparison,
+  CustomVsSubscriptionComparison,
+  RedesignVsNewComparison,
+} from "@/components/sections/aeo-comparisons";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ServiceData } from "@/lib/services-data";
+import type { PricingTier } from "@/lib/pricing-config";
 
 export function ServicePageContent({
   service,
   relatedServices,
+  pricingTiers,
 }: {
   service: ServiceData;
-  relatedServices: { slug: string; name: string; shortName: string }[];
+  relatedServices: { slug: string; name: string; shortName: string; description?: string }[];
+  pricingTiers?: readonly PricingTier[];
 }) {
   return (
     <main className="min-h-screen bg-[#f5f5f3]">
@@ -177,6 +188,24 @@ export function ServicePageContent({
         </section>
       )}
 
+      {/* Decision-Making Comparison */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 pb-8">
+        {service.slug === "website-development" && (
+          <PricingComparison tiers={pricingTiers} />
+        )}
+        {(service.slug === "business-website-development" ||
+          service.slug === "ecommerce-development") && (
+          <BusinessVsEcommerceComparison />
+        )}
+        {service.slug === "mobile-app-development" && (
+          <WebsiteVsAppComparison tiers={pricingTiers} />
+        )}
+        {service.slug === "custom-software-development" && (
+          <CustomVsSubscriptionComparison />
+        )}
+        {service.slug === "website-redesign" && <RedesignVsNewComparison />}
+      </div>
+
       {/* FAQ */}
       <section className="max-w-6xl mx-auto px-4 sm:px-8 py-16 border-t border-zinc-200/60">
         <h2 className="text-2xl font-medium text-zinc-900 mb-8">
@@ -185,23 +214,47 @@ export function ServicePageContent({
         <ProjectFaqs faqs={service.faqs} />
       </section>
 
+      {/* Related Projects */}
+      <RelatedProjects serviceSlug={service.slug} serviceName={service.name} />
+
       {/* Related Services */}
       {relatedServices.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 sm:px-8 py-16 border-t border-zinc-200/60">
-          <h2 className="text-2xl font-medium text-zinc-900 mb-8">
-            Related Services
-          </h2>
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-medium text-zinc-900">
+                Related Services
+              </h2>
+              <p className="mt-1 text-sm text-zinc-600">
+                Explore complementary development services from TNWebz.
+              </p>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-950"
+            >
+              View all services
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {relatedServices.map((related) => (
               <Link
                 key={related.slug}
                 href={`/services/${related.slug}`}
-                className="group bg-white border border-zinc-200/80 rounded-xl p-6 hover:border-zinc-400 transition-all"
+                className="group flex flex-col justify-between bg-white border border-zinc-200/80 rounded-xl p-6 hover:border-zinc-400 transition-all"
               >
-                <h3 className="text-zinc-900 font-medium mb-1 group-hover:text-zinc-600 transition-colors">
-                  {related.name}
-                </h3>
-                <span className="text-sm text-zinc-500 flex items-center gap-1">
+                <div>
+                  <h3 className="text-zinc-900 font-medium mb-2 group-hover:text-zinc-600 transition-colors">
+                    {related.name}
+                  </h3>
+                  {related.description && (
+                    <p className="text-zinc-600 text-sm leading-relaxed mb-4 line-clamp-2">
+                      {related.description}
+                    </p>
+                  )}
+                </div>
+                <span className="text-sm text-zinc-700 flex items-center gap-1 font-medium">
                   Learn more{" "}
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </span>
@@ -220,6 +273,7 @@ export function ServicePageContent({
           {[
             { name: "Chengalpattu", slug: "chengalpattu" },
             { name: "Chennai", slug: "chennai" },
+            { name: "OMR, Chennai", slug: "omr" },
             { name: "Tambaram", slug: "tambaram" },
             { name: "Guindy", slug: "guindy" },
             { name: "Kanchipuram", slug: "kanchipuram" },
@@ -264,6 +318,11 @@ export function ServicePageContent({
           </svg>
           Let&apos;s Talk on WhatsApp
         </a>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-5 text-sm font-medium text-zinc-700 underline underline-offset-4">
+          <Link href="/faq">View project FAQs</Link>
+          <Link href="/portfolio">Explore our portfolio</Link>
+          <Link href="/contact">Contact TNWebz</Link>
+        </div>
       </section>
     </main>
   );

@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LocationPageContent } from "@/components/sections/location-page-content";
 import { locations, getLocationBySlug } from "@/lib/location-data";
+import { getLivePricingTiers, applyPricingTokens } from "@/lib/pricing-server";
 import {
   generateLocalServiceSchema,
   generateFAQSchema,
@@ -66,15 +67,25 @@ export default async function LocationPage({
     notFound();
   }
 
+  const tiers = await getLivePricingTiers();
+  const syncedLocation = {
+    ...location,
+    whyWebsite: applyPricingTokens(location.whyWebsite, tiers),
+    faqs: location.faqs.map((f) => ({
+      question: applyPricingTokens(f.question, tiers),
+      answer: applyPricingTokens(f.answer, tiers),
+    })),
+  };
+
   // Structured data
   const localServiceSchema = generateLocalServiceSchema({
-    cityName: location.cityName,
-    slug: location.slug,
-    description: location.metaDescription,
+    cityName: syncedLocation.cityName,
+    slug: syncedLocation.slug,
+    description: syncedLocation.metaDescription,
   });
 
   const faqSchema =
-    location.faqs.length > 0 ? generateFAQSchema(location.faqs) : null;
+    syncedLocation.faqs.length > 0 ? generateFAQSchema(syncedLocation.faqs) : null;
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     {
@@ -82,8 +93,8 @@ export default async function LocationPage({
       url: "https://tnwebz.com",
     },
     {
-      name: location.cityName,
-      url: `https://tnwebz.com/locations/${location.slug}`,
+      name: syncedLocation.cityName,
+      url: `https://tnwebz.com/locations/${syncedLocation.slug}`,
     },
   ]);
 
@@ -102,7 +113,7 @@ export default async function LocationPage({
         }}
       />
 
-      <LocationPageContent data={location} />
+      <LocationPageContent data={syncedLocation} pricingTiers={tiers} />
     </>
   );
 }

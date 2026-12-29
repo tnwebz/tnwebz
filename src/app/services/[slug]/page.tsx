@@ -2,6 +2,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { services, getServiceBySlug, getRelatedServices } from "@/lib/services-data";
+import { getLivePricingTiers, applyPricingTokens } from "@/lib/pricing-server";
 import { ServicePageContent } from "@/components/sections/service-page-content";
 import {
   generateServiceSchema,
@@ -60,21 +61,30 @@ export default async function ServicePage({
     notFound();
   }
 
+  const tiers = await getLivePricingTiers();
+  const syncedService = {
+    ...service,
+    faqs: service.faqs.map((f) => ({
+      question: applyPricingTokens(f.question, tiers),
+      answer: applyPricingTokens(f.answer, tiers),
+    })),
+  };
+
   const relatedServices = getRelatedServices(service.slug);
 
   // Structured data
   const serviceSchema = generateServiceSchema({
-    name: service.name,
-    description: service.overview,
-    url: `https://tnwebz.com/services/${service.slug}`,
+    name: syncedService.name,
+    description: syncedService.overview,
+    url: `https://tnwebz.com/services/${syncedService.slug}`,
   });
 
-  const faqSchema = generateFAQSchema(service.faqs);
+  const faqSchema = generateFAQSchema(syncedService.faqs);
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: "https://tnwebz.com" },
     { name: "Services", url: "https://tnwebz.com/services" },
-    { name: service.name, url: `https://tnwebz.com/services/${service.slug}` },
+    { name: syncedService.name, url: `https://tnwebz.com/services/${syncedService.slug}` },
   ]);
 
   return (
@@ -86,11 +96,13 @@ export default async function ServicePage({
         }}
       />
       <ServicePageContent
-        service={service}
+        service={syncedService}
+        pricingTiers={tiers}
         relatedServices={relatedServices.map((s) => ({
           slug: s.slug,
           name: s.name,
           shortName: s.shortName,
+          description: s.heroDescription,
         }))}
       />
     </>

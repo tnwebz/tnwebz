@@ -177,7 +177,7 @@ export default function PaymentTermsPage() {
               </p>
               <ul className="list-disc pl-5 space-y-2">
                 <li>Deploying the finished website or web application to the client&apos;s live production domain.</li>
-                <li>Transferring repository access, master administrative accounts, or raw source code files.</li>
+                <li>Transferring repository access, master administrative accounts, or raw source code files (source code handover applies only to Professional and Enterprise packages).</li>
                 <li>Handing over hosting server control or root DNS configurations.</li>
               </ul>
               <p>
@@ -213,8 +213,8 @@ export default function PaymentTermsPage() {
                 Third-party products and external subscriptions are billed separately unless explicitly bundled within a written project package:
               </p>
               <ul className="list-disc pl-5 space-y-2">
-                <li>Domain registration, renewal, or DNS management fees.</li>
-                <li>Third-party web hosting, Virtual Private Server (VPS), cloud hosting, or database charges.</li>
+                <li>Domain registration, renewal, or DNS management fees (covered for life under packages offering lifetime domain renewal benefits).</li>
+                <li>Third-party web hosting, Virtual Private Server (VPS), cloud hosting, or database charges (standard hosting renewals are covered for life under packages offering lifetime hosting renewal benefits).</li>
                 <li>Premium commercial software licenses, paid plugins, custom fonts, stock media, or UI kits.</li>
                 <li>Paid third-party API subscriptions (e.g., payment gateways, SMS OTP providers, Google Maps API, translation tools).</li>
               </ul>

@@ -4,43 +4,85 @@ import Link from "next/link";
 import { services } from "@/lib/services-data";
 import { ArrowRight } from "lucide-react";
 import { generateBreadcrumbSchema } from "@/lib/seo-utils";
+import { formatINR } from "@/lib/pricing-config";
+import { getLivePricingTiers, getTierById } from "@/lib/pricing-server";
 
-export const metadata: Metadata = {
-  title: "Website & App Development Services",
-  description:
-    "Explore the full range of website and app development services offered by TNWebz in Chennai. From business websites and e-commerce to mobile apps and website maintenance.",
-  alternates: {
-    canonical: "https://tnwebz.com/services",
+const SERVICE_CATEGORIES = [
+  {
+    name: "Websites & Growth",
+    slugs: ["website-development", "business-website-development", "ecommerce-development"],
   },
-  openGraph: {
-    title: "Website & App Development Services | TNWebz",
-    description:
-      "Explore the full range of website and app development services offered by TNWebz in Chennai.",
-    url: "https://tnwebz.com/services",
-    siteName: "TNWebz",
-    locale: "en_IN",
-    type: "website",
+  {
+    name: "Apps & Custom Software",
+    slugs: ["web-application-development", "mobile-app-development", "custom-software-development"],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Website & App Development Services | TNWebz",
-    description:
-      "Explore the full range of website and app development services offered by TNWebz in Chennai.",
+  {
+    name: "Optimization & Support",
+    slugs: ["website-redesign", "website-maintenance"],
   },
-};
+] as const;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const tiers = await getLivePricingTiers();
+  const starterFormatted = formatINR(getTierById(tiers, "starter").price);
+  const description = `Explore TNWebz development services across Chengalpattu and Chennai: websites (from ${starterFormatted}), e-commerce, mobile apps, custom software, redesign and maintenance.`;
+
+  return {
+    title: "Website, App & Custom Software Development Services",
+    description,
+    alternates: {
+      canonical: "https://tnwebz.com/services",
+    },
+    openGraph: {
+      title: "Website & App Development Services | TNWebz",
+      description,
+      url: "https://tnwebz.com/services",
+      siteName: "TNWebz",
+      locale: "en_IN",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Website & App Development Services | TNWebz",
+      description,
+    },
+  };
+}
 
 const breadcrumbSchema = generateBreadcrumbSchema([
   { name: "Home", url: "https://tnwebz.com" },
   { name: "Services", url: "https://tnwebz.com/services" },
 ]);
 
-export default function ServicesPage() {
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Website, App & Custom Software Development Services",
+  url: "https://tnwebz.com/services",
+  isPartOf: { "@id": "https://tnwebz.com/#website" },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: services.map((service, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: service.name,
+      url: `https://tnwebz.com/services/${service.slug}`,
+    })),
+  },
+};
+
+export default async function ServicesPage() {
+  const tiers = await getLivePricingTiers();
+  const starterFormatted = formatINR(getTierById(tiers, "starter").price);
+  const proFormatted = formatINR(getTierById(tiers, "professional").price);
+  const entFormatted = formatINR(getTierById(tiers, "enterprise").price);
+
   return (
     <main className="min-h-screen bg-[#f5f5f3]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
+          __html: JSON.stringify([collectionSchema, breadcrumbSchema]).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -77,27 +119,71 @@ export default function ServicesPage() {
         </p>
       </section>
 
-      {/* Services Grid */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-20">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service) => (
-            <Link
-              key={service.slug}
-              href={`/services/${service.slug}`}
-              className="group bg-white border border-zinc-200/80 rounded-xl p-8 hover:border-zinc-400 hover:shadow-[0_20px_40px_rgba(0,0,0,0.02),0_1px_3px_rgba(0,0,0,0.01)] transition-all"
-            >
-              <h2 className="text-xl font-medium text-zinc-900 mb-3 group-hover:text-zinc-600 transition-colors">
-                {service.name}
+      {/* Categorized Services Grid */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-16 space-y-14">
+        {SERVICE_CATEGORIES.map((category) => {
+          const items = category.slugs
+            .map((slug) => services.find((s) => s.slug === slug))
+            .filter((s): s is (typeof services)[number] => s !== undefined);
+          return (
+            <div key={category.name}>
+              <h2 className="text-2xl font-medium text-zinc-900 mb-6">
+                {category.name}
               </h2>
-              <p className="text-zinc-600 text-sm leading-relaxed mb-6 line-clamp-3">
-                {service.heroDescription}
-              </p>
-              <span className="text-sm text-zinc-500 flex items-center gap-1 font-medium">
-                Learn more
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
-          ))}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {items.map((service) => (
+                  <Link
+                    key={service.slug}
+                    href={`/services/${service.slug}`}
+                    className="group bg-white border border-zinc-200/80 rounded-xl p-8 hover:border-zinc-400 hover:shadow-[0_20px_40px_rgba(0,0,0,0.02),0_1px_3px_rgba(0,0,0,0.01)] transition-all"
+                  >
+                    <h3 className="text-xl font-medium text-zinc-900 mb-3 group-hover:text-zinc-600 transition-colors">
+                      {service.name}
+                    </h3>
+                    <p className="text-zinc-600 text-sm leading-relaxed mb-6 line-clamp-3">
+                      {service.heroDescription}
+                    </p>
+                    <span className="text-sm text-zinc-500 flex items-center gap-1 font-medium">
+                      Learn more
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
+      {/* Selection & Pricing Guidance */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-14 border-t border-zinc-200/60">
+        <div className="grid gap-8 md:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-medium text-zinc-900 mb-3">
+              How to Choose the Right Service
+            </h2>
+            <p className="text-zinc-600 text-sm leading-relaxed">
+              Choose a website or business website to showcase services and capture enquiries, e-commerce to sell products online, a web app or mobile app for interactive customer/staff workflows, or custom software for billing, inventory and automation.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium underline underline-offset-4">
+              <Link href="/faq">Compare services &amp; FAQs</Link>
+              <Link href="/portfolio">View project portfolio</Link>
+              <Link href="/locations">Explore service areas</Link>
+            </div>
+          </div>
+          <div className="rounded-2xl border border-zinc-200 bg-white p-6">
+            <h3 className="text-lg font-medium text-zinc-900 mb-2">
+              Published Website Packages
+            </h3>
+            <ul className="space-y-2 text-sm text-zinc-700">
+              <li><strong>Starter:</strong> {starterFormatted} one-time</li>
+              <li><strong>Professional:</strong> {proFormatted} one-time (includes source code handover)</li>
+              <li><strong>Enterprise:</strong> Starting from {entFormatted} (includes source code handover)</li>
+            </ul>
+            <p className="mt-3 text-xs text-zinc-500">
+              Mobile apps, custom software and complex e-commerce projects are quoted individually based on requirements. Lifetime domain and hosting renewals are covered under packages offering those benefits.
+            </p>
+          </div>
         </div>
       </section>
 

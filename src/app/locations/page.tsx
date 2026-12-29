@@ -6,16 +6,16 @@ import { ArrowRight } from "lucide-react";
 import { generateBreadcrumbSchema } from "@/lib/seo-utils";
 
 export const metadata: Metadata = {
-  title: "Areas We Serve | Website & App Development | TNWebz",
+  title: "Website & App Development Service Areas in Tamil Nadu",
   description:
-    "Explore the locations served by TNWebz across Chennai, Tambaram, Guindy, Kanchipuram, Sriperumbudur, and surrounding regions. Find local web design and app development services near you.",
+    "Explore the locations served by TNWebz across Chengalpattu district, OMR, Chennai, Tambaram, Guindy, Kanchipuram, Sriperumbudur, and surrounding areas in Tamil Nadu.",
   alternates: {
     canonical: "https://tnwebz.com/locations",
   },
   openGraph: {
-    title: "Areas We Serve | TNWebz",
+    title: "Website & App Development Service Areas in Tamil Nadu | TNWebz",
     description:
-      "Explore the locations served by TNWebz across Chennai and surrounding suburbs.",
+      "Explore the locations served by TNWebz across Chengalpattu district, OMR, and Chennai.",
     url: "https://tnwebz.com/locations",
     siteName: "TNWebz",
     locale: "en_IN",
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Areas We Serve | TNWebz",
+    title: "Website & App Development Service Areas in Tamil Nadu | TNWebz",
     description:
-      "Explore the locations served by TNWebz across Chennai and surrounding suburbs.",
+      "Explore the locations served by TNWebz across Chengalpattu district, OMR, and Chennai.",
   },
 };
 
@@ -34,13 +34,69 @@ const breadcrumbSchema = generateBreadcrumbSchema([
   { name: "Locations", url: "https://tnwebz.com/locations" },
 ]);
 
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "TNWebz Service Areas in Tamil Nadu",
+  url: "https://tnwebz.com/locations",
+  isPartOf: { "@id": "https://tnwebz.com/#website" },
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: locations.map((loc, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: loc.cityName,
+      url: `https://tnwebz.com/locations/${loc.slug}`,
+    })),
+  },
+};
+
+const LOCATION_GROUPS = [
+  {
+    name: "Primary Service Markets",
+    slugs: ["chengalpattu", "chennai"],
+  },
+  {
+    name: "Chengalpattu District & GST Road Corridor",
+    slugs: [
+      "singaperumal-koil",
+      "maraimalai-nagar",
+      "guduvancheri",
+      "urapakkam",
+      "vandalur",
+      "kelambakkam",
+      "siruseri",
+      "mahabalipuram",
+    ],
+  },
+  {
+    name: "Chennai & OMR Corridor",
+    slugs: [
+      "omr",
+      "tambaram",
+      "tambaram-west",
+      "tambaram-sanatorium",
+      "chromepet",
+      "pallavaram",
+      "guindy",
+      "guindy-industrial-estate",
+      "guindy-national-park",
+      "avadi",
+    ],
+  },
+  {
+    name: "Surrounding Industrial & Textile Hubs",
+    slugs: ["sriperumbudur", "kanchipuram"],
+  },
+] as const;
+
 export default function LocationsHubPage() {
   return (
     <main className="min-h-screen bg-[#f5f5f3]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
+          __html: JSON.stringify([collectionSchema, breadcrumbSchema]).replace(/</g, "\\u003c"),
         }}
       />
 
@@ -74,27 +130,59 @@ export default function LocationsHubPage() {
         </p>
       </section>
 
-      {/* Locations Grid */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-20">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {locations.map((loc) => (
-            <Link
-              key={loc.slug}
-              href={`/locations/${loc.slug}`}
-              className="group bg-white border border-zinc-200/80 rounded-xl p-8 hover:border-zinc-400 hover:shadow-[0_20px_40px_rgba(0,0,0,0.02),0_1px_3px_rgba(0,0,0,0.01)] transition-all"
-            >
-              <h2 className="text-xl font-medium text-zinc-900 mb-3 group-hover:text-zinc-600 transition-colors">
-                {loc.cityName}
+      {/* Grouped Locations Grid */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-16 space-y-14">
+        {LOCATION_GROUPS.map((group) => {
+          const items = group.slugs
+            .map((slug) => locations.find((loc) => loc.slug === slug))
+            .filter((loc): loc is (typeof locations)[number] => loc !== undefined);
+          return (
+            <div key={group.name}>
+              <h2 className="text-2xl font-medium text-zinc-900 mb-6">
+                {group.name}
               </h2>
-              <p className="text-zinc-600 text-sm leading-relaxed mb-6 line-clamp-2">
-                {loc.metaDescription}
-              </p>
-              <span className="text-sm text-zinc-500 flex items-center gap-1 font-medium">
-                View Local Services
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
-          ))}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {items.map((loc) => (
+                  <Link
+                    key={loc.slug}
+                    href={`/locations/${loc.slug}`}
+                    className="group bg-white border border-zinc-200/80 rounded-xl p-8 hover:border-zinc-400 hover:shadow-[0_20px_40px_rgba(0,0,0,0.02),0_1px_3px_rgba(0,0,0,0.01)] transition-all"
+                  >
+                    <h3 className="text-xl font-medium text-zinc-900 mb-3 group-hover:text-zinc-600 transition-colors">
+                      {loc.cityName}
+                    </h3>
+                    <p className="text-zinc-600 text-sm leading-relaxed mb-6 line-clamp-2">
+                      {loc.metaDescription}
+                    </p>
+                    <span className="text-sm text-zinc-500 flex items-center gap-1 font-medium">
+                      View Local Services
+                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
+      {/* Consultation & Service Area Clarity */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 border-t border-zinc-200/60">
+        <div className="rounded-2xl border border-zinc-200 bg-white p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="max-w-2xl">
+            <h2 className="text-xl font-medium text-zinc-900 mb-2">
+              Service Areas &amp; Consultation Arrangements
+            </h2>
+            <p className="text-sm text-zinc-600 leading-relaxed">
+              These pages describe the geographic markets served by TNWebz — we do not operate separate branch offices in every locality. Remote consultations are available in English and Tamil for all areas, and in-person consultations are available by appointment in Chengalpattu and Chennai.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-4 text-sm font-medium underline underline-offset-4 shrink-0">
+            <Link href="/services">Explore services</Link>
+            <Link href="/portfolio">View portfolio</Link>
+            <Link href="/faq">Project FAQs</Link>
+            <Link href="/contact">Contact TNWebz</Link>
+          </div>
         </div>
       </section>
 

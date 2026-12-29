@@ -10,10 +10,10 @@ import { useAdmin } from "@/lib/AdminContext";
 const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/portfolio", label: "Portfolio" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
-  { href: "/#refer-and-earn", label: "Refer & Earn" },
 ];
 
 export function Navbar() {
@@ -112,6 +112,14 @@ export function Navbar() {
                   {link.label}
                 </a>
               ))}
+              {isAdmin && (
+                <Link
+                  href="/admin/seo"
+                  className="px-2.5 py-1 rounded-md bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition-colors"
+                >
+                  SEO Autopilot
+                </Link>
+              )}
             </nav>
 
             {/* Mobile Menu Toggle */}
@@ -143,6 +151,15 @@ export function Navbar() {
                   {link.label}
                 </a>
               ))}
+              {isAdmin && (
+                <Link
+                  href="/admin/seo"
+                  className="text-black font-semibold block"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  SEO Autopilot
+                </Link>
+              )}
             </nav>
           )}
         </div>
